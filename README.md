@@ -1,6 +1,5 @@
 # PMBOK® Processes & Performance Domains – BPMN Models
 
-APPLICATION OF BPMN FOR THE PMBOK STANDARD
 
 A visual and executable representation of the *PMBOK® Guide* (**Fourth Edition** – 42 processes, **Sixth Edition** – 49 processes, and **Seventh Edition** – 8 Performance Domains & 12 Principles) modeled using **Business Process Model and Notation (BPMN 2.0)**
 
