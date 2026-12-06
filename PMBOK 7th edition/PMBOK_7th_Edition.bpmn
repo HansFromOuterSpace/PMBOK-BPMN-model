@@ -1,0 +1,3046 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_PMBOK_7th_Edition" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.48.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.6.0">
+  <bpmn:category id="Cat_PG_1">
+    <bpmn:categoryValue id="CatVal_PG_1" value="1. VALUE AUTHORIZATION &amp; GOVERNANCE (Standard for Project Management)"/>
+  </bpmn:category>
+  <bpmn:category id="Cat_PG_2">
+    <bpmn:categoryValue id="CatVal_PG_2" value="2. CONTEXT TAILORING &amp; 12 PRINCIPLES ALIGNMENT (4-Step Tailoring)"/>
+  </bpmn:category>
+  <bpmn:category id="Cat_PG_3">
+    <bpmn:categoryValue id="CatVal_PG_3" value="3. EIGHT PROJECT PERFORMANCE DOMAINS (Interactive Value Delivery System)"/>
+  </bpmn:category>
+  <bpmn:category id="Cat_PG_4">
+    <bpmn:categoryValue id="CatVal_PG_4" value="4. VALUE REALIZATION, ADAPTATION &amp; CLOSURE (Outcomes &amp; Benefits)"/>
+  </bpmn:category>
+  <bpmn:collaboration id="Collaboration_PMBOK_7th">
+    <bpmn:participant id="Participant_PMBOK_7th" name="PMBOK® Guide Seventh Edition — Value Delivery System, 12 Principles, 4-Step Tailoring &amp; 8 Performance Domains" processRef="Process_PMBOK_7th_Edition"/>
+    <bpmn:group id="Group_PG_1" categoryValueRef="CatVal_PG_1"/>
+    <bpmn:group id="Group_PG_2" categoryValueRef="CatVal_PG_2"/>
+    <bpmn:group id="Group_PG_3" categoryValueRef="CatVal_PG_3"/>
+    <bpmn:group id="Group_PG_4" categoryValueRef="CatVal_PG_4"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_PMBOK_7th_Edition" name="PMBOK 7th Edition Value Delivery Lifecycle" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_PMBOK7">
+      <bpmn:lane id="Lane_Gov" name="0. Value Delivery System &amp; Tailoring (12 Principles)">
+        <bpmn:flowNodeRef>SubProcess_1_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_1_2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_1_3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_1_4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Value_Gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Cancelled</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Domains_Fork</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Domains_Join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Adapt_Gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Closed</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PD_1" name="2.1 Stakeholders Performance Domain">
+        <bpmn:flowNodeRef>SubProcess_2_1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PD_2" name="2.2 Team Performance Domain">
+        <bpmn:flowNodeRef>SubProcess_2_2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PD_3" name="2.3 Development Approach &amp; Life Cycle Domain">
+        <bpmn:flowNodeRef>SubProcess_2_3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PD_4" name="2.4 Planning Performance Domain">
+        <bpmn:flowNodeRef>SubProcess_2_4</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PD_5" name="2.5 Project Work Performance Domain">
+        <bpmn:flowNodeRef>SubProcess_2_5</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PD_6" name="2.6 Delivery Performance Domain">
+        <bpmn:flowNodeRef>SubProcess_2_6</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PD_7" name="2.7 Measurement Performance Domain">
+        <bpmn:flowNodeRef>SubProcess_2_7</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PD_8" name="2.8 Uncertainty Performance Domain">
+        <bpmn:flowNodeRef>SubProcess_2_8</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:subProcess id="SubProcess_1_1" name="1.1 Authorize Value &amp; Align 12 Principles">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 1.1]
+Domain / Stage: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #1 Stewardship, #4 Value, #5 Systems Thinking, #6 Leadership
+Desired Outcome: Anchor the project within the organizational Value Delivery System and align sponsors and leaders around desired business outcomes.
+Inputs / Context: Organizational Strategy &amp; Portfolio, Business Case &amp; Value Proposition, Internal &amp; External Environment
+Key Activities: Define Expected Business Outcomes, Establish Governance &amp; Stewardship, Charter Project &amp; Authorize Mandate
+Artifacts / Outcomes: Project Charter &amp; Vision, Value Realization Framework</bpmn:documentation>
+      <bpmn:incoming>Flow_Start_1_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_1_1_to_Gate</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_1_1_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_1_1" name="Input: Organizational Strategy &amp; Portfolio" dataObjectRef="DataObj_In_1_1_1"/>
+      <bpmn:dataObject id="DataObj_In_1_1_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_1_2" name="Input: Business Case &amp; Value Proposition" dataObjectRef="DataObj_In_1_1_2"/>
+      <bpmn:dataObject id="DataObj_In_1_1_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_1_3" name="Input: Internal &amp; External Environment" dataObjectRef="DataObj_In_1_1_3"/>
+      <bpmn:dataObject id="DataObj_Out_1_1_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_1_1_1" name="Outcome: Project Charter &amp; Vision" dataObjectRef="DataObj_Out_1_1_1"/>
+      <bpmn:dataObject id="DataObj_Out_1_1_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_1_1_2" name="Outcome: Value Realization Framework" dataObjectRef="DataObj_Out_1_1_2"/>
+      <bpmn:startEvent id="Start_1_1" name="Start 1.1">
+        <bpmn:outgoing>Flow_1_1_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_1_1_1" name="1.1.1 Define Expected Business Outcomes">
+        <bpmn:documentation>PMBOK 7th Ed. 1.1.1: Define Expected Business Outcomes
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #1 Stewardship, #4 Value, #5 Systems Thinking, #6 Leadership</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_1_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_1_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_1_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_1_1">
+          <bpmn:inputSet id="InSet_1_1">
+            <bpmn:dataInputRefs>DataIn_1_1_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_1_1_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_1_1_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_1_1"/>
+          <bpmn:dataInput id="DataIn_1_1_1"/>
+          <bpmn:dataInput id="DataIn_1_1_2"/>
+          <bpmn:dataInput id="DataIn_1_1_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_1_1_1">
+          <bpmn:sourceRef>DataObjRef_In_1_1_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_1_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_1_1_2">
+          <bpmn:sourceRef>DataObjRef_In_1_1_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_1_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_1_1_3">
+          <bpmn:sourceRef>DataObjRef_In_1_1_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_1_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_1_1_2" name="1.1.2 Establish Governance &amp; Stewardship">
+        <bpmn:documentation>PMBOK 7th Ed. 1.1.2: Establish Governance &amp; Stewardship
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #1 Stewardship, #4 Value, #5 Systems Thinking, #6 Leadership</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_1_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_1_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_1_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_1_1_3" name="1.1.3 Charter Project &amp; Authorize Mandate">
+        <bpmn:documentation>PMBOK 7th Ed. 1.1.3: Charter Project &amp; Authorize Mandate
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #1 Stewardship, #4 Value, #5 Systems Thinking, #6 Leadership</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_1_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_1_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_1_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_1_1">
+          <bpmn:inputSet id="InSet_Empty_1_1"/>
+          <bpmn:outputSet id="OutSet_1_1">
+            <bpmn:dataOutputRefs>DataOut_1_1_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_1_1_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_1_1_1"/>
+          <bpmn:dataOutput id="DataOut_1_1_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_1_1_1">
+          <bpmn:sourceRef>DataOut_1_1_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_1_1_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_1_1_2">
+          <bpmn:sourceRef>DataOut_1_1_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_1_1_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_1_1" name="End 1.1">
+        <bpmn:incoming>Flow_1_1_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1_1_1" sourceRef="Start_1_1" targetRef="Step_1_1_1"/>
+      <bpmn:sequenceFlow id="Flow_1_1_2" sourceRef="Step_1_1_1" targetRef="Step_1_1_2"/>
+      <bpmn:sequenceFlow id="Flow_1_1_3" sourceRef="Step_1_1_2" targetRef="Step_1_1_3"/>
+      <bpmn:sequenceFlow id="Flow_1_1_4" sourceRef="Step_1_1_3" targetRef="End_1_1"/>
+      <bpmn:textAnnotation id="TextAnnotation_1_1">
+        <bpmn:text>Principles: #1 Stewardship, #4 Value, #5 Systems Thinking, #6 Leadership
+Desired Outcome: Anchor the project within the organizational Value Delivery System and align sponsors and leaders around desired business outcomes.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_1_1" sourceRef="Step_1_1_1" targetRef="TextAnnotation_1_1"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_1_2" name="1.2 Tailor Approach &amp; Governance (4-Step Tailoring)">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 1.2]
+Domain / Stage: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #7 Tailoring, #9 Complexity, #11 Adaptability &amp; Resiliency, #12 Change
+Desired Outcome: Apply PMI's 4-Step Tailoring Process to adapt development approach, governance, processes, and engagement to project context.
+Inputs / Context: Project Charter &amp; Vision, Organizational Process Assets, Complexity &amp; Context Assessment
+Key Activities: Select Initial Development Approach, Tailor for Organization &amp; Project, Embed Continuous Tailoring Loop
+Artifacts / Outcomes: Tailored Governance &amp; Way of Working, Selected Models, Methods &amp; Artifacts</bpmn:documentation>
+      <bpmn:incoming>Flow_Value_Yes</bpmn:incoming>
+      <bpmn:incoming>Flow_Adapt_Retaior</bpmn:incoming>
+      <bpmn:outgoing>Flow_1_2_to_Fork</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_1_2_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_2_1" name="Input: Project Charter &amp; Vision" dataObjectRef="DataObj_In_1_2_1"/>
+      <bpmn:dataObject id="DataObj_In_1_2_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_2_2" name="Input: Organizational Process Assets" dataObjectRef="DataObj_In_1_2_2"/>
+      <bpmn:dataObject id="DataObj_In_1_2_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_2_3" name="Input: Complexity &amp; Context Assessment" dataObjectRef="DataObj_In_1_2_3"/>
+      <bpmn:dataObject id="DataObj_Out_1_2_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_1_2_1" name="Outcome: Tailored Governance &amp; Way of Working" dataObjectRef="DataObj_Out_1_2_1"/>
+      <bpmn:dataObject id="DataObj_Out_1_2_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_1_2_2" name="Outcome: Selected Models, Methods &amp; Artifacts" dataObjectRef="DataObj_Out_1_2_2"/>
+      <bpmn:startEvent id="Start_1_2" name="Start 1.2">
+        <bpmn:outgoing>Flow_1_2_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_1_2_1" name="1.2.1 Select Initial Development Approach">
+        <bpmn:documentation>PMBOK 7th Ed. 1.2.1: Select Initial Development Approach
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #7 Tailoring, #9 Complexity, #11 Adaptability &amp; Resiliency, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_2_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_2_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_2_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_1_2">
+          <bpmn:inputSet id="InSet_1_2">
+            <bpmn:dataInputRefs>DataIn_1_2_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_1_2_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_1_2_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_1_2"/>
+          <bpmn:dataInput id="DataIn_1_2_1"/>
+          <bpmn:dataInput id="DataIn_1_2_2"/>
+          <bpmn:dataInput id="DataIn_1_2_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_1_2_1">
+          <bpmn:sourceRef>DataObjRef_In_1_2_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_2_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_1_2_2">
+          <bpmn:sourceRef>DataObjRef_In_1_2_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_2_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_1_2_3">
+          <bpmn:sourceRef>DataObjRef_In_1_2_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_2_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_1_2_2" name="1.2.2 Tailor for Organization &amp; Project">
+        <bpmn:documentation>PMBOK 7th Ed. 1.2.2: Tailor for Organization &amp; Project
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #7 Tailoring, #9 Complexity, #11 Adaptability &amp; Resiliency, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_2_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_2_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_2_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_1_2_3" name="1.2.3 Embed Continuous Tailoring Loop">
+        <bpmn:documentation>PMBOK 7th Ed. 1.2.3: Embed Continuous Tailoring Loop
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #7 Tailoring, #9 Complexity, #11 Adaptability &amp; Resiliency, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_2_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_2_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_2_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_1_2">
+          <bpmn:inputSet id="InSet_Empty_1_2"/>
+          <bpmn:outputSet id="OutSet_1_2">
+            <bpmn:dataOutputRefs>DataOut_1_2_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_1_2_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_1_2_1"/>
+          <bpmn:dataOutput id="DataOut_1_2_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_1_2_1">
+          <bpmn:sourceRef>DataOut_1_2_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_1_2_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_1_2_2">
+          <bpmn:sourceRef>DataOut_1_2_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_1_2_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_1_2" name="End 1.2">
+        <bpmn:incoming>Flow_1_2_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1_2_1" sourceRef="Start_1_2" targetRef="Step_1_2_1"/>
+      <bpmn:sequenceFlow id="Flow_1_2_2" sourceRef="Step_1_2_1" targetRef="Step_1_2_2"/>
+      <bpmn:sequenceFlow id="Flow_1_2_3" sourceRef="Step_1_2_2" targetRef="Step_1_2_3"/>
+      <bpmn:sequenceFlow id="Flow_1_2_4" sourceRef="Step_1_2_3" targetRef="End_1_2"/>
+      <bpmn:textAnnotation id="TextAnnotation_1_2">
+        <bpmn:text>Principles: #7 Tailoring, #9 Complexity, #11 Adaptability &amp; Resiliency, #12 Change
+Desired Outcome: Apply PMI's 4-Step Tailoring Process to adapt development approach, governance, processes, and engagement to project context.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_1_2" sourceRef="Step_1_2_1" targetRef="TextAnnotation_1_2"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_2_1" name="2.1 Stakeholders Performance Domain">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 2.1]
+Domain / Stage: 2.1 Stakeholders Performance Domain
+Principles: #3 Stakeholders, #1 Stewardship, #6 Leadership, #12 Change
+Desired Outcome: Foster productive working relationships, shared agreement on objectives, and sustained alignment with supportive and neutral stakeholders.
+Inputs / Context: Project Charter &amp; Vision, Organizational Stakeholder Landscape, Tailored Way of Working
+Key Activities: Identify &amp; Understand Stakeholders, Analyze Power, Interest &amp; Expectations, Engage, Collaborate &amp; Monitor Alignment
+Artifacts / Outcomes: Stakeholder Register &amp; Power/Interest Map, Stakeholder Engagement Alignment</bpmn:documentation>
+      <bpmn:incoming>Flow_DomainFork_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainJoin_1</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_2_1_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_1_1" name="Input: Project Charter &amp; Vision" dataObjectRef="DataObj_In_2_1_1"/>
+      <bpmn:dataObject id="DataObj_In_2_1_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_1_2" name="Input: Organizational Stakeholder Landscape" dataObjectRef="DataObj_In_2_1_2"/>
+      <bpmn:dataObject id="DataObj_In_2_1_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_1_3" name="Input: Tailored Way of Working" dataObjectRef="DataObj_In_2_1_3"/>
+      <bpmn:dataObject id="DataObj_Out_2_1_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_1_1" name="Outcome: Stakeholder Register &amp; Power/Interest Map" dataObjectRef="DataObj_Out_2_1_1"/>
+      <bpmn:dataObject id="DataObj_Out_2_1_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_1_2" name="Outcome: Stakeholder Engagement Alignment" dataObjectRef="DataObj_Out_2_1_2"/>
+      <bpmn:startEvent id="Start_2_1" name="Start 2.1">
+        <bpmn:outgoing>Flow_2_1_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_2_1_1" name="2.1.1 Identify &amp; Understand Stakeholders">
+        <bpmn:documentation>PMBOK 7th Ed. 2.1.1: Identify &amp; Understand Stakeholders
+Domain: 2.1 Stakeholders Performance Domain
+Principles: #3 Stakeholders, #1 Stewardship, #6 Leadership, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_1_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_1_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_1_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_2_1">
+          <bpmn:inputSet id="InSet_2_1">
+            <bpmn:dataInputRefs>DataIn_2_1_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_1_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_1_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_2_1"/>
+          <bpmn:dataInput id="DataIn_2_1_1"/>
+          <bpmn:dataInput id="DataIn_2_1_2"/>
+          <bpmn:dataInput id="DataIn_2_1_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_2_1_1">
+          <bpmn:sourceRef>DataObjRef_In_2_1_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_1_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_1_2">
+          <bpmn:sourceRef>DataObjRef_In_2_1_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_1_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_1_3">
+          <bpmn:sourceRef>DataObjRef_In_2_1_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_1_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_1_2" name="2.1.2 Analyze Power, Interest &amp; Expectations">
+        <bpmn:documentation>PMBOK 7th Ed. 2.1.2: Analyze Power, Interest &amp; Expectations
+Domain: 2.1 Stakeholders Performance Domain
+Principles: #3 Stakeholders, #1 Stewardship, #6 Leadership, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_1_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_1_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_1_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_1_3" name="2.1.3 Engage, Collaborate &amp; Monitor Alignment">
+        <bpmn:documentation>PMBOK 7th Ed. 2.1.3: Engage, Collaborate &amp; Monitor Alignment
+Domain: 2.1 Stakeholders Performance Domain
+Principles: #3 Stakeholders, #1 Stewardship, #6 Leadership, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_1_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_1_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_1_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_2_1">
+          <bpmn:inputSet id="InSet_Empty_2_1"/>
+          <bpmn:outputSet id="OutSet_2_1">
+            <bpmn:dataOutputRefs>DataOut_2_1_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_2_1_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_2_1_1"/>
+          <bpmn:dataOutput id="DataOut_2_1_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_2_1_1">
+          <bpmn:sourceRef>DataOut_2_1_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_1_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_2_1_2">
+          <bpmn:sourceRef>DataOut_2_1_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_1_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_2_1" name="End 2.1">
+        <bpmn:incoming>Flow_2_1_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_2_1_1" sourceRef="Start_2_1" targetRef="Step_2_1_1"/>
+      <bpmn:sequenceFlow id="Flow_2_1_2" sourceRef="Step_2_1_1" targetRef="Step_2_1_2"/>
+      <bpmn:sequenceFlow id="Flow_2_1_3" sourceRef="Step_2_1_2" targetRef="Step_2_1_3"/>
+      <bpmn:sequenceFlow id="Flow_2_1_4" sourceRef="Step_2_1_3" targetRef="End_2_1"/>
+      <bpmn:textAnnotation id="TextAnnotation_2_1">
+        <bpmn:text>Principles: #3 Stakeholders, #1 Stewardship, #6 Leadership, #12 Change
+Desired Outcome: Foster productive working relationships, shared agreement on objectives, and sustained alignment with supportive and neutral stakeholders.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_2_1" sourceRef="Step_2_1_1" targetRef="TextAnnotation_2_1"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_2_2" name="2.2 Team Performance Domain">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 2.2]
+Domain / Stage: 2.2 Team Performance Domain
+Principles: #2 Team, #6 Leadership, #1 Stewardship, #11 Adaptability &amp; Resiliency
+Desired Outcome: Cultivate a high-performing, psychologically safe environment with shared ownership and servant/adaptive leadership across all team members.
+Inputs / Context: Project Charter &amp; Governance, Organizational Culture &amp; Skills, Tailored Way of Working
+Key Activities: Co-Create Team Charter &amp; Norms, Apply Servant Leadership &amp; Coaching, Empower Self-Organization &amp; Growth
+Artifacts / Outcomes: Team Charter &amp; Working Agreements, High-Performing Collaborative Team</bpmn:documentation>
+      <bpmn:incoming>Flow_DomainFork_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainJoin_2</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_2_2_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_2_1" name="Input: Project Charter &amp; Governance" dataObjectRef="DataObj_In_2_2_1"/>
+      <bpmn:dataObject id="DataObj_In_2_2_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_2_2" name="Input: Organizational Culture &amp; Skills" dataObjectRef="DataObj_In_2_2_2"/>
+      <bpmn:dataObject id="DataObj_In_2_2_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_2_3" name="Input: Tailored Way of Working" dataObjectRef="DataObj_In_2_2_3"/>
+      <bpmn:dataObject id="DataObj_Out_2_2_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_2_1" name="Outcome: Team Charter &amp; Working Agreements" dataObjectRef="DataObj_Out_2_2_1"/>
+      <bpmn:dataObject id="DataObj_Out_2_2_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_2_2" name="Outcome: High-Performing Collaborative Team" dataObjectRef="DataObj_Out_2_2_2"/>
+      <bpmn:startEvent id="Start_2_2" name="Start 2.2">
+        <bpmn:outgoing>Flow_2_2_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_2_2_1" name="2.2.1 Co-Create Team Charter &amp; Norms">
+        <bpmn:documentation>PMBOK 7th Ed. 2.2.1: Co-Create Team Charter &amp; Norms
+Domain: 2.2 Team Performance Domain
+Principles: #2 Team, #6 Leadership, #1 Stewardship, #11 Adaptability &amp; Resiliency</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_2_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_2_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_2_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_2_2">
+          <bpmn:inputSet id="InSet_2_2">
+            <bpmn:dataInputRefs>DataIn_2_2_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_2_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_2_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_2_2"/>
+          <bpmn:dataInput id="DataIn_2_2_1"/>
+          <bpmn:dataInput id="DataIn_2_2_2"/>
+          <bpmn:dataInput id="DataIn_2_2_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_2_2_1">
+          <bpmn:sourceRef>DataObjRef_In_2_2_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_2_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_2_2">
+          <bpmn:sourceRef>DataObjRef_In_2_2_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_2_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_2_3">
+          <bpmn:sourceRef>DataObjRef_In_2_2_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_2_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_2_2" name="2.2.2 Apply Servant Leadership &amp; Coaching">
+        <bpmn:documentation>PMBOK 7th Ed. 2.2.2: Apply Servant Leadership &amp; Coaching
+Domain: 2.2 Team Performance Domain
+Principles: #2 Team, #6 Leadership, #1 Stewardship, #11 Adaptability &amp; Resiliency</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_2_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_2_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_2_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_2_3" name="2.2.3 Empower Self-Organization &amp; Growth">
+        <bpmn:documentation>PMBOK 7th Ed. 2.2.3: Empower Self-Organization &amp; Growth
+Domain: 2.2 Team Performance Domain
+Principles: #2 Team, #6 Leadership, #1 Stewardship, #11 Adaptability &amp; Resiliency</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_2_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_2_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_2_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_2_2">
+          <bpmn:inputSet id="InSet_Empty_2_2"/>
+          <bpmn:outputSet id="OutSet_2_2">
+            <bpmn:dataOutputRefs>DataOut_2_2_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_2_2_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_2_2_1"/>
+          <bpmn:dataOutput id="DataOut_2_2_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_2_2_1">
+          <bpmn:sourceRef>DataOut_2_2_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_2_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_2_2_2">
+          <bpmn:sourceRef>DataOut_2_2_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_2_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_2_2" name="End 2.2">
+        <bpmn:incoming>Flow_2_2_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_2_2_1" sourceRef="Start_2_2" targetRef="Step_2_2_1"/>
+      <bpmn:sequenceFlow id="Flow_2_2_2" sourceRef="Step_2_2_1" targetRef="Step_2_2_2"/>
+      <bpmn:sequenceFlow id="Flow_2_2_3" sourceRef="Step_2_2_2" targetRef="Step_2_2_3"/>
+      <bpmn:sequenceFlow id="Flow_2_2_4" sourceRef="Step_2_2_3" targetRef="End_2_2"/>
+      <bpmn:textAnnotation id="TextAnnotation_2_2">
+        <bpmn:text>Principles: #2 Team, #6 Leadership, #1 Stewardship, #11 Adaptability &amp; Resiliency
+Desired Outcome: Cultivate a high-performing, psychologically safe environment with shared ownership and servant/adaptive leadership across all team members.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_2_2" sourceRef="Step_2_2_1" targetRef="TextAnnotation_2_2"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_2_3" name="2.3 Development Approach &amp; Life Cycle">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 2.3]
+Domain / Stage: 2.3 Development Approach &amp; Life Cycle Domain
+Principles: #7 Tailoring, #4 Value, #5 Systems Thinking, #11 Adaptability
+Desired Outcome: Align delivery cadence and life cycle structure (Predictive, Hybrid, or Adaptive) with deliverable characteristics and value flow.
+Inputs / Context: Deliverable &amp; Product Uncertainty, Organizational Delivery Capabilities, Tailored Governance Rules
+Key Activities: Calibrate Predictive/Hybrid/Agile Mix, Set Single, Periodic or Continuous Cadence, Structure Life Cycle Phases &amp; Gates
+Artifacts / Outcomes: Life Cycle &amp; Delivery Cadence Model, Release &amp; Phase-Gate Roadmap</bpmn:documentation>
+      <bpmn:incoming>Flow_DomainFork_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainJoin_3</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_2_3_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_3_1" name="Input: Deliverable &amp; Product Uncertainty" dataObjectRef="DataObj_In_2_3_1"/>
+      <bpmn:dataObject id="DataObj_In_2_3_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_3_2" name="Input: Organizational Delivery Capabilities" dataObjectRef="DataObj_In_2_3_2"/>
+      <bpmn:dataObject id="DataObj_In_2_3_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_3_3" name="Input: Tailored Governance Rules" dataObjectRef="DataObj_In_2_3_3"/>
+      <bpmn:dataObject id="DataObj_Out_2_3_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_3_1" name="Outcome: Life Cycle &amp; Delivery Cadence Model" dataObjectRef="DataObj_Out_2_3_1"/>
+      <bpmn:dataObject id="DataObj_Out_2_3_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_3_2" name="Outcome: Release &amp; Phase-Gate Roadmap" dataObjectRef="DataObj_Out_2_3_2"/>
+      <bpmn:startEvent id="Start_2_3" name="Start 2.3">
+        <bpmn:outgoing>Flow_2_3_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_2_3_1" name="2.3.1 Calibrate Predictive/Hybrid/Agile Mix">
+        <bpmn:documentation>PMBOK 7th Ed. 2.3.1: Calibrate Predictive/Hybrid/Agile Mix
+Domain: 2.3 Development Approach &amp; Life Cycle Domain
+Principles: #7 Tailoring, #4 Value, #5 Systems Thinking, #11 Adaptability</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_3_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_3_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_3_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_2_3">
+          <bpmn:inputSet id="InSet_2_3">
+            <bpmn:dataInputRefs>DataIn_2_3_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_3_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_3_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_2_3"/>
+          <bpmn:dataInput id="DataIn_2_3_1"/>
+          <bpmn:dataInput id="DataIn_2_3_2"/>
+          <bpmn:dataInput id="DataIn_2_3_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_2_3_1">
+          <bpmn:sourceRef>DataObjRef_In_2_3_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_3_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_3_2">
+          <bpmn:sourceRef>DataObjRef_In_2_3_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_3_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_3_3">
+          <bpmn:sourceRef>DataObjRef_In_2_3_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_3_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_3_2" name="2.3.2 Set Single, Periodic or Continuous Cadence">
+        <bpmn:documentation>PMBOK 7th Ed. 2.3.2: Set Single, Periodic or Continuous Cadence
+Domain: 2.3 Development Approach &amp; Life Cycle Domain
+Principles: #7 Tailoring, #4 Value, #5 Systems Thinking, #11 Adaptability</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_3_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_3_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_3_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_3_3" name="2.3.3 Structure Life Cycle Phases &amp; Gates">
+        <bpmn:documentation>PMBOK 7th Ed. 2.3.3: Structure Life Cycle Phases &amp; Gates
+Domain: 2.3 Development Approach &amp; Life Cycle Domain
+Principles: #7 Tailoring, #4 Value, #5 Systems Thinking, #11 Adaptability</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_3_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_3_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_3_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_2_3">
+          <bpmn:inputSet id="InSet_Empty_2_3"/>
+          <bpmn:outputSet id="OutSet_2_3">
+            <bpmn:dataOutputRefs>DataOut_2_3_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_2_3_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_2_3_1"/>
+          <bpmn:dataOutput id="DataOut_2_3_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_2_3_1">
+          <bpmn:sourceRef>DataOut_2_3_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_3_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_2_3_2">
+          <bpmn:sourceRef>DataOut_2_3_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_3_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_2_3" name="End 2.3">
+        <bpmn:incoming>Flow_2_3_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_2_3_1" sourceRef="Start_2_3" targetRef="Step_2_3_1"/>
+      <bpmn:sequenceFlow id="Flow_2_3_2" sourceRef="Step_2_3_1" targetRef="Step_2_3_2"/>
+      <bpmn:sequenceFlow id="Flow_2_3_3" sourceRef="Step_2_3_2" targetRef="Step_2_3_3"/>
+      <bpmn:sequenceFlow id="Flow_2_3_4" sourceRef="Step_2_3_3" targetRef="End_2_3"/>
+      <bpmn:textAnnotation id="TextAnnotation_2_3">
+        <bpmn:text>Principles: #7 Tailoring, #4 Value, #5 Systems Thinking, #11 Adaptability
+Desired Outcome: Align delivery cadence and life cycle structure (Predictive, Hybrid, or Adaptive) with deliverable characteristics and value flow.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_2_3" sourceRef="Step_2_3_1" targetRef="TextAnnotation_2_3"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_2_4" name="2.4 Planning Performance Domain">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 2.4]
+Domain / Stage: 2.4 Planning Performance Domain
+Principles: #5 Systems Thinking, #4 Value, #7 Tailoring, #8 Quality
+Desired Outcome: Organize and progressively elaborate scope, schedule, budget, and resources in proportion to project complexity and uncertainty.
+Inputs / Context: Life Cycle &amp; Cadence Model, Value Requirements &amp; Constraints, Historical Benchmarks &amp; Reserves
+Key Activities: Elaborate Scope, WBS or Backlog, Estimate Effort, Schedule &amp; Budget, Align Dependencies &amp; Integrated Plans
+Artifacts / Outcomes: Integrated Project / Iteration Plan, Scope, Schedule &amp; Cost Baselines</bpmn:documentation>
+      <bpmn:incoming>Flow_DomainFork_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainJoin_4</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_2_4_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_4_1" name="Input: Life Cycle &amp; Cadence Model" dataObjectRef="DataObj_In_2_4_1"/>
+      <bpmn:dataObject id="DataObj_In_2_4_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_4_2" name="Input: Value Requirements &amp; Constraints" dataObjectRef="DataObj_In_2_4_2"/>
+      <bpmn:dataObject id="DataObj_In_2_4_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_4_3" name="Input: Historical Benchmarks &amp; Reserves" dataObjectRef="DataObj_In_2_4_3"/>
+      <bpmn:dataObject id="DataObj_Out_2_4_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_4_1" name="Outcome: Integrated Project / Iteration Plan" dataObjectRef="DataObj_Out_2_4_1"/>
+      <bpmn:dataObject id="DataObj_Out_2_4_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_4_2" name="Outcome: Scope, Schedule &amp; Cost Baselines" dataObjectRef="DataObj_Out_2_4_2"/>
+      <bpmn:startEvent id="Start_2_4" name="Start 2.4">
+        <bpmn:outgoing>Flow_2_4_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_2_4_1" name="2.4.1 Elaborate Scope, WBS or Backlog">
+        <bpmn:documentation>PMBOK 7th Ed. 2.4.1: Elaborate Scope, WBS or Backlog
+Domain: 2.4 Planning Performance Domain
+Principles: #5 Systems Thinking, #4 Value, #7 Tailoring, #8 Quality</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_4_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_4_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_4_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_2_4">
+          <bpmn:inputSet id="InSet_2_4">
+            <bpmn:dataInputRefs>DataIn_2_4_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_4_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_4_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_2_4"/>
+          <bpmn:dataInput id="DataIn_2_4_1"/>
+          <bpmn:dataInput id="DataIn_2_4_2"/>
+          <bpmn:dataInput id="DataIn_2_4_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_2_4_1">
+          <bpmn:sourceRef>DataObjRef_In_2_4_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_4_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_4_2">
+          <bpmn:sourceRef>DataObjRef_In_2_4_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_4_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_4_3">
+          <bpmn:sourceRef>DataObjRef_In_2_4_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_4_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_4_2" name="2.4.2 Estimate Effort, Schedule &amp; Budget">
+        <bpmn:documentation>PMBOK 7th Ed. 2.4.2: Estimate Effort, Schedule &amp; Budget
+Domain: 2.4 Planning Performance Domain
+Principles: #5 Systems Thinking, #4 Value, #7 Tailoring, #8 Quality</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_4_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_4_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_4_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_4_3" name="2.4.3 Align Dependencies &amp; Integrated Plans">
+        <bpmn:documentation>PMBOK 7th Ed. 2.4.3: Align Dependencies &amp; Integrated Plans
+Domain: 2.4 Planning Performance Domain
+Principles: #5 Systems Thinking, #4 Value, #7 Tailoring, #8 Quality</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_4_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_4_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_4_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_2_4">
+          <bpmn:inputSet id="InSet_Empty_2_4"/>
+          <bpmn:outputSet id="OutSet_2_4">
+            <bpmn:dataOutputRefs>DataOut_2_4_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_2_4_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_2_4_1"/>
+          <bpmn:dataOutput id="DataOut_2_4_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_2_4_1">
+          <bpmn:sourceRef>DataOut_2_4_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_4_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_2_4_2">
+          <bpmn:sourceRef>DataOut_2_4_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_4_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_2_4" name="End 2.4">
+        <bpmn:incoming>Flow_2_4_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_2_4_1" sourceRef="Start_2_4" targetRef="Step_2_4_1"/>
+      <bpmn:sequenceFlow id="Flow_2_4_2" sourceRef="Step_2_4_1" targetRef="Step_2_4_2"/>
+      <bpmn:sequenceFlow id="Flow_2_4_3" sourceRef="Step_2_4_2" targetRef="Step_2_4_3"/>
+      <bpmn:sequenceFlow id="Flow_2_4_4" sourceRef="Step_2_4_3" targetRef="End_2_4"/>
+      <bpmn:textAnnotation id="TextAnnotation_2_4">
+        <bpmn:text>Principles: #5 Systems Thinking, #4 Value, #7 Tailoring, #8 Quality
+Desired Outcome: Organize and progressively elaborate scope, schedule, budget, and resources in proportion to project complexity and uncertainty.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_2_4" sourceRef="Step_2_4_1" targetRef="TextAnnotation_2_4"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_2_5" name="2.5 Project Work Performance Domain">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 2.5]
+Domain / Stage: 2.5 Project Work Performance Domain
+Principles: #2 Team, #8 Quality, #1 Stewardship, #11 Adaptability
+Desired Outcome: Maintain efficient work flow, physical resource logistics, supplier procurements, and continuous team learning throughout execution.
+Inputs / Context: Integrated Project / Iteration Plan, Team Charter &amp; Supplier Agreements, Organizational Enablers
+Key Activities: Manage Work Flow &amp; Information Radiators, Coordinate Physical Resources &amp; Vendors, Run Retrospectives &amp; Capture Learning
+Artifacts / Outcomes: Work Outputs &amp; Flow Telemetry, Lessons Learned &amp; Process Improvements</bpmn:documentation>
+      <bpmn:incoming>Flow_DomainFork_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainJoin_5</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_2_5_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_5_1" name="Input: Integrated Project / Iteration Plan" dataObjectRef="DataObj_In_2_5_1"/>
+      <bpmn:dataObject id="DataObj_In_2_5_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_5_2" name="Input: Team Charter &amp; Supplier Agreements" dataObjectRef="DataObj_In_2_5_2"/>
+      <bpmn:dataObject id="DataObj_In_2_5_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_5_3" name="Input: Organizational Enablers" dataObjectRef="DataObj_In_2_5_3"/>
+      <bpmn:dataObject id="DataObj_Out_2_5_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_5_1" name="Outcome: Work Outputs &amp; Flow Telemetry" dataObjectRef="DataObj_Out_2_5_1"/>
+      <bpmn:dataObject id="DataObj_Out_2_5_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_5_2" name="Outcome: Lessons Learned &amp; Process Improvements" dataObjectRef="DataObj_Out_2_5_2"/>
+      <bpmn:startEvent id="Start_2_5" name="Start 2.5">
+        <bpmn:outgoing>Flow_2_5_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_2_5_1" name="2.5.1 Manage Work Flow &amp; Information Radiators">
+        <bpmn:documentation>PMBOK 7th Ed. 2.5.1: Manage Work Flow &amp; Information Radiators
+Domain: 2.5 Project Work Performance Domain
+Principles: #2 Team, #8 Quality, #1 Stewardship, #11 Adaptability</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_5_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_5_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_5_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_2_5">
+          <bpmn:inputSet id="InSet_2_5">
+            <bpmn:dataInputRefs>DataIn_2_5_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_5_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_5_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_2_5"/>
+          <bpmn:dataInput id="DataIn_2_5_1"/>
+          <bpmn:dataInput id="DataIn_2_5_2"/>
+          <bpmn:dataInput id="DataIn_2_5_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_2_5_1">
+          <bpmn:sourceRef>DataObjRef_In_2_5_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_5_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_5_2">
+          <bpmn:sourceRef>DataObjRef_In_2_5_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_5_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_5_3">
+          <bpmn:sourceRef>DataObjRef_In_2_5_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_5_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_5_2" name="2.5.2 Coordinate Physical Resources &amp; Vendors">
+        <bpmn:documentation>PMBOK 7th Ed. 2.5.2: Coordinate Physical Resources &amp; Vendors
+Domain: 2.5 Project Work Performance Domain
+Principles: #2 Team, #8 Quality, #1 Stewardship, #11 Adaptability</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_5_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_5_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_5_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_5_3" name="2.5.3 Run Retrospectives &amp; Capture Learning">
+        <bpmn:documentation>PMBOK 7th Ed. 2.5.3: Run Retrospectives &amp; Capture Learning
+Domain: 2.5 Project Work Performance Domain
+Principles: #2 Team, #8 Quality, #1 Stewardship, #11 Adaptability</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_5_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_5_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_5_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_2_5">
+          <bpmn:inputSet id="InSet_Empty_2_5"/>
+          <bpmn:outputSet id="OutSet_2_5">
+            <bpmn:dataOutputRefs>DataOut_2_5_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_2_5_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_2_5_1"/>
+          <bpmn:dataOutput id="DataOut_2_5_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_2_5_1">
+          <bpmn:sourceRef>DataOut_2_5_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_5_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_2_5_2">
+          <bpmn:sourceRef>DataOut_2_5_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_5_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_2_5" name="End 2.5">
+        <bpmn:incoming>Flow_2_5_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_2_5_1" sourceRef="Start_2_5" targetRef="Step_2_5_1"/>
+      <bpmn:sequenceFlow id="Flow_2_5_2" sourceRef="Step_2_5_1" targetRef="Step_2_5_2"/>
+      <bpmn:sequenceFlow id="Flow_2_5_3" sourceRef="Step_2_5_2" targetRef="Step_2_5_3"/>
+      <bpmn:sequenceFlow id="Flow_2_5_4" sourceRef="Step_2_5_3" targetRef="End_2_5"/>
+      <bpmn:textAnnotation id="TextAnnotation_2_5">
+        <bpmn:text>Principles: #2 Team, #8 Quality, #1 Stewardship, #11 Adaptability
+Desired Outcome: Maintain efficient work flow, physical resource logistics, supplier procurements, and continuous team learning throughout execution.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_2_5" sourceRef="Step_2_5_1" targetRef="TextAnnotation_2_5"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_2_6" name="2.6 Delivery Performance Domain">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 2.6]
+Domain / Stage: 2.6 Delivery Performance Domain
+Principles: #4 Value, #8 Quality, #3 Stakeholders, #12 Change
+Desired Outcome: Deliver verified, high-quality increments and outcomes that fulfill requirements, satisfy stakeholders, and advance business strategy.
+Inputs / Context: Prioritized Requirements &amp; Value Stream, Quality Standards &amp; Definition of Done, Work Outputs &amp; Test Evidence
+Key Activities: Refine MVP &amp; Value Acceptance Criteria, Build Quality In &amp; Verify Deliverables, Transition Outcomes &amp; Enable Adoption
+Artifacts / Outcomes: Verified &amp; Accepted Deliverables, Realized Business Value &amp; Outcomes</bpmn:documentation>
+      <bpmn:incoming>Flow_DomainFork_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainJoin_6</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_2_6_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_6_1" name="Input: Prioritized Requirements &amp; Value Stream" dataObjectRef="DataObj_In_2_6_1"/>
+      <bpmn:dataObject id="DataObj_In_2_6_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_6_2" name="Input: Quality Standards &amp; Definition of Done" dataObjectRef="DataObj_In_2_6_2"/>
+      <bpmn:dataObject id="DataObj_In_2_6_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_6_3" name="Input: Work Outputs &amp; Test Evidence" dataObjectRef="DataObj_In_2_6_3"/>
+      <bpmn:dataObject id="DataObj_Out_2_6_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_6_1" name="Outcome: Verified &amp; Accepted Deliverables" dataObjectRef="DataObj_Out_2_6_1"/>
+      <bpmn:dataObject id="DataObj_Out_2_6_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_6_2" name="Outcome: Realized Business Value &amp; Outcomes" dataObjectRef="DataObj_Out_2_6_2"/>
+      <bpmn:startEvent id="Start_2_6" name="Start 2.6">
+        <bpmn:outgoing>Flow_2_6_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_2_6_1" name="2.6.1 Refine MVP &amp; Value Acceptance Criteria">
+        <bpmn:documentation>PMBOK 7th Ed. 2.6.1: Refine MVP &amp; Value Acceptance Criteria
+Domain: 2.6 Delivery Performance Domain
+Principles: #4 Value, #8 Quality, #3 Stakeholders, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_6_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_6_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_6_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_2_6">
+          <bpmn:inputSet id="InSet_2_6">
+            <bpmn:dataInputRefs>DataIn_2_6_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_6_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_6_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_2_6"/>
+          <bpmn:dataInput id="DataIn_2_6_1"/>
+          <bpmn:dataInput id="DataIn_2_6_2"/>
+          <bpmn:dataInput id="DataIn_2_6_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_2_6_1">
+          <bpmn:sourceRef>DataObjRef_In_2_6_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_6_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_6_2">
+          <bpmn:sourceRef>DataObjRef_In_2_6_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_6_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_6_3">
+          <bpmn:sourceRef>DataObjRef_In_2_6_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_6_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_6_2" name="2.6.2 Build Quality In &amp; Verify Deliverables">
+        <bpmn:documentation>PMBOK 7th Ed. 2.6.2: Build Quality In &amp; Verify Deliverables
+Domain: 2.6 Delivery Performance Domain
+Principles: #4 Value, #8 Quality, #3 Stakeholders, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_6_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_6_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_6_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_6_3" name="2.6.3 Transition Outcomes &amp; Enable Adoption">
+        <bpmn:documentation>PMBOK 7th Ed. 2.6.3: Transition Outcomes &amp; Enable Adoption
+Domain: 2.6 Delivery Performance Domain
+Principles: #4 Value, #8 Quality, #3 Stakeholders, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_6_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_6_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_6_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_2_6">
+          <bpmn:inputSet id="InSet_Empty_2_6"/>
+          <bpmn:outputSet id="OutSet_2_6">
+            <bpmn:dataOutputRefs>DataOut_2_6_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_2_6_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_2_6_1"/>
+          <bpmn:dataOutput id="DataOut_2_6_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_2_6_1">
+          <bpmn:sourceRef>DataOut_2_6_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_6_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_2_6_2">
+          <bpmn:sourceRef>DataOut_2_6_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_6_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_2_6" name="End 2.6">
+        <bpmn:incoming>Flow_2_6_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_2_6_1" sourceRef="Start_2_6" targetRef="Step_2_6_1"/>
+      <bpmn:sequenceFlow id="Flow_2_6_2" sourceRef="Step_2_6_1" targetRef="Step_2_6_2"/>
+      <bpmn:sequenceFlow id="Flow_2_6_3" sourceRef="Step_2_6_2" targetRef="Step_2_6_3"/>
+      <bpmn:sequenceFlow id="Flow_2_6_4" sourceRef="Step_2_6_3" targetRef="End_2_6"/>
+      <bpmn:textAnnotation id="TextAnnotation_2_6">
+        <bpmn:text>Principles: #4 Value, #8 Quality, #3 Stakeholders, #12 Change
+Desired Outcome: Deliver verified, high-quality increments and outcomes that fulfill requirements, satisfy stakeholders, and advance business strategy.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_2_6" sourceRef="Step_2_6_1" targetRef="TextAnnotation_2_6"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_2_7" name="2.7 Measurement Performance Domain">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 2.7]
+Domain / Stage: 2.7 Measurement Performance Domain
+Principles: #4 Value, #5 Systems Thinking, #8 Quality, #1 Stewardship
+Desired Outcome: Assess project status using actionable SMART metrics, forecasts, and visualizations to guide timely decisions and course corrections.
+Inputs / Context: Baselines &amp; Value Realization Targets, Execution &amp; Delivery Flow Telemetry, Stakeholder Decision Needs
+Key Activities: Define SMART &amp; Business Value KPIs, Track EVM, Burnup &amp; Cycle-Time Forecasts, Diagnose Variances &amp; Trigger Decisions
+Artifacts / Outcomes: Performance Dashboards &amp; Forecasts, Actionable Adaptation Recommendations</bpmn:documentation>
+      <bpmn:incoming>Flow_DomainFork_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainJoin_7</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_2_7_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_7_1" name="Input: Baselines &amp; Value Realization Targets" dataObjectRef="DataObj_In_2_7_1"/>
+      <bpmn:dataObject id="DataObj_In_2_7_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_7_2" name="Input: Execution &amp; Delivery Flow Telemetry" dataObjectRef="DataObj_In_2_7_2"/>
+      <bpmn:dataObject id="DataObj_In_2_7_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_7_3" name="Input: Stakeholder Decision Needs" dataObjectRef="DataObj_In_2_7_3"/>
+      <bpmn:dataObject id="DataObj_Out_2_7_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_7_1" name="Outcome: Performance Dashboards &amp; Forecasts" dataObjectRef="DataObj_Out_2_7_1"/>
+      <bpmn:dataObject id="DataObj_Out_2_7_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_7_2" name="Outcome: Actionable Adaptation Recommendations" dataObjectRef="DataObj_Out_2_7_2"/>
+      <bpmn:startEvent id="Start_2_7" name="Start 2.7">
+        <bpmn:outgoing>Flow_2_7_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_2_7_1" name="2.7.1 Define SMART &amp; Business Value KPIs">
+        <bpmn:documentation>PMBOK 7th Ed. 2.7.1: Define SMART &amp; Business Value KPIs
+Domain: 2.7 Measurement Performance Domain
+Principles: #4 Value, #5 Systems Thinking, #8 Quality, #1 Stewardship</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_7_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_7_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_7_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_2_7">
+          <bpmn:inputSet id="InSet_2_7">
+            <bpmn:dataInputRefs>DataIn_2_7_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_7_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_7_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_2_7"/>
+          <bpmn:dataInput id="DataIn_2_7_1"/>
+          <bpmn:dataInput id="DataIn_2_7_2"/>
+          <bpmn:dataInput id="DataIn_2_7_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_2_7_1">
+          <bpmn:sourceRef>DataObjRef_In_2_7_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_7_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_7_2">
+          <bpmn:sourceRef>DataObjRef_In_2_7_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_7_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_7_3">
+          <bpmn:sourceRef>DataObjRef_In_2_7_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_7_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_7_2" name="2.7.2 Track EVM, Burnup &amp; Cycle-Time Forecasts">
+        <bpmn:documentation>PMBOK 7th Ed. 2.7.2: Track EVM, Burnup &amp; Cycle-Time Forecasts
+Domain: 2.7 Measurement Performance Domain
+Principles: #4 Value, #5 Systems Thinking, #8 Quality, #1 Stewardship</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_7_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_7_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_7_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_7_3" name="2.7.3 Diagnose Variances &amp; Trigger Decisions">
+        <bpmn:documentation>PMBOK 7th Ed. 2.7.3: Diagnose Variances &amp; Trigger Decisions
+Domain: 2.7 Measurement Performance Domain
+Principles: #4 Value, #5 Systems Thinking, #8 Quality, #1 Stewardship</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_7_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_7_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_7_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_2_7">
+          <bpmn:inputSet id="InSet_Empty_2_7"/>
+          <bpmn:outputSet id="OutSet_2_7">
+            <bpmn:dataOutputRefs>DataOut_2_7_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_2_7_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_2_7_1"/>
+          <bpmn:dataOutput id="DataOut_2_7_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_2_7_1">
+          <bpmn:sourceRef>DataOut_2_7_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_7_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_2_7_2">
+          <bpmn:sourceRef>DataOut_2_7_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_7_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_2_7" name="End 2.7">
+        <bpmn:incoming>Flow_2_7_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_2_7_1" sourceRef="Start_2_7" targetRef="Step_2_7_1"/>
+      <bpmn:sequenceFlow id="Flow_2_7_2" sourceRef="Step_2_7_1" targetRef="Step_2_7_2"/>
+      <bpmn:sequenceFlow id="Flow_2_7_3" sourceRef="Step_2_7_2" targetRef="Step_2_7_3"/>
+      <bpmn:sequenceFlow id="Flow_2_7_4" sourceRef="Step_2_7_3" targetRef="End_2_7"/>
+      <bpmn:textAnnotation id="TextAnnotation_2_7">
+        <bpmn:text>Principles: #4 Value, #5 Systems Thinking, #8 Quality, #1 Stewardship
+Desired Outcome: Assess project status using actionable SMART metrics, forecasts, and visualizations to guide timely decisions and course corrections.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_2_7" sourceRef="Step_2_7_1" targetRef="TextAnnotation_2_7"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_2_8" name="2.8 Uncertainty Performance Domain">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 2.8]
+Domain / Stage: 2.8 Uncertainty Performance Domain
+Principles: #9 Complexity, #10 Risk, #11 Adaptability &amp; Resiliency, #5 Systems Thinking
+Desired Outcome: Proactively explore ambiguity, navigate system complexity, optimize threat/opportunity responses, and sustain organizational resiliency.
+Inputs / Context: Environmental &amp; Market Signals, System Dependencies &amp; Complexity, Contingency &amp; Management Reserves
+Key Activities: Explore Ambiguity &amp; System Interactions, Assess Volatility, Threats &amp; Opportunities, Execute Risk Responses &amp; Manage Reserves
+Artifacts / Outcomes: Risk &amp; Opportunity Register, Resilient Adaptation &amp; Reserve Posture</bpmn:documentation>
+      <bpmn:incoming>Flow_DomainFork_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainJoin_8</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_2_8_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_8_1" name="Input: Environmental &amp; Market Signals" dataObjectRef="DataObj_In_2_8_1"/>
+      <bpmn:dataObject id="DataObj_In_2_8_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_8_2" name="Input: System Dependencies &amp; Complexity" dataObjectRef="DataObj_In_2_8_2"/>
+      <bpmn:dataObject id="DataObj_In_2_8_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_2_8_3" name="Input: Contingency &amp; Management Reserves" dataObjectRef="DataObj_In_2_8_3"/>
+      <bpmn:dataObject id="DataObj_Out_2_8_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_8_1" name="Outcome: Risk &amp; Opportunity Register" dataObjectRef="DataObj_Out_2_8_1"/>
+      <bpmn:dataObject id="DataObj_Out_2_8_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_2_8_2" name="Outcome: Resilient Adaptation &amp; Reserve Posture" dataObjectRef="DataObj_Out_2_8_2"/>
+      <bpmn:startEvent id="Start_2_8" name="Start 2.8">
+        <bpmn:outgoing>Flow_2_8_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_2_8_1" name="2.8.1 Explore Ambiguity &amp; System Interactions">
+        <bpmn:documentation>PMBOK 7th Ed. 2.8.1: Explore Ambiguity &amp; System Interactions
+Domain: 2.8 Uncertainty Performance Domain
+Principles: #9 Complexity, #10 Risk, #11 Adaptability &amp; Resiliency, #5 Systems Thinking</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_8_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_8_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_8_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_2_8">
+          <bpmn:inputSet id="InSet_2_8">
+            <bpmn:dataInputRefs>DataIn_2_8_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_8_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_2_8_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_2_8"/>
+          <bpmn:dataInput id="DataIn_2_8_1"/>
+          <bpmn:dataInput id="DataIn_2_8_2"/>
+          <bpmn:dataInput id="DataIn_2_8_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_2_8_1">
+          <bpmn:sourceRef>DataObjRef_In_2_8_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_8_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_8_2">
+          <bpmn:sourceRef>DataObjRef_In_2_8_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_8_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_2_8_3">
+          <bpmn:sourceRef>DataObjRef_In_2_8_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_2_8_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_8_2" name="2.8.2 Assess Volatility, Threats &amp; Opportunities">
+        <bpmn:documentation>PMBOK 7th Ed. 2.8.2: Assess Volatility, Threats &amp; Opportunities
+Domain: 2.8 Uncertainty Performance Domain
+Principles: #9 Complexity, #10 Risk, #11 Adaptability &amp; Resiliency, #5 Systems Thinking</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_8_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_8_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_8_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_2_8_3" name="2.8.3 Execute Risk Responses &amp; Manage Reserves">
+        <bpmn:documentation>PMBOK 7th Ed. 2.8.3: Execute Risk Responses &amp; Manage Reserves
+Domain: 2.8 Uncertainty Performance Domain
+Principles: #9 Complexity, #10 Risk, #11 Adaptability &amp; Resiliency, #5 Systems Thinking</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_2_8_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_2_8_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_2_8_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_2_8">
+          <bpmn:inputSet id="InSet_Empty_2_8"/>
+          <bpmn:outputSet id="OutSet_2_8">
+            <bpmn:dataOutputRefs>DataOut_2_8_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_2_8_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_2_8_1"/>
+          <bpmn:dataOutput id="DataOut_2_8_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_2_8_1">
+          <bpmn:sourceRef>DataOut_2_8_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_8_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_2_8_2">
+          <bpmn:sourceRef>DataOut_2_8_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_2_8_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_2_8" name="End 2.8">
+        <bpmn:incoming>Flow_2_8_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_2_8_1" sourceRef="Start_2_8" targetRef="Step_2_8_1"/>
+      <bpmn:sequenceFlow id="Flow_2_8_2" sourceRef="Step_2_8_1" targetRef="Step_2_8_2"/>
+      <bpmn:sequenceFlow id="Flow_2_8_3" sourceRef="Step_2_8_2" targetRef="Step_2_8_3"/>
+      <bpmn:sequenceFlow id="Flow_2_8_4" sourceRef="Step_2_8_3" targetRef="End_2_8"/>
+      <bpmn:textAnnotation id="TextAnnotation_2_8">
+        <bpmn:text>Principles: #9 Complexity, #10 Risk, #11 Adaptability &amp; Resiliency, #5 Systems Thinking
+Desired Outcome: Proactively explore ambiguity, navigate system complexity, optimize threat/opportunity responses, and sustain organizational resiliency.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_2_8" sourceRef="Step_2_8_1" targetRef="TextAnnotation_2_8"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_1_3" name="1.3 Evaluate Value Realization &amp; Adaptation">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 1.3]
+Domain / Stage: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #4 Value, #5 Systems Thinking, #11 Adaptability &amp; Resiliency, #12 Change
+Desired Outcome: Review consolidated domain telemetry and delivered outcomes against strategic value targets to decide between closure, next increment, or re-tailoring.
+Inputs / Context: Accepted Deliverables &amp; Outcomes, Performance Dashboards &amp; Forecasts, Risk Posture &amp; Stakeholder Feedback
+Key Activities: Evaluate Benefits &amp; Strategic Alignment, Review Tailoring &amp; Process Effectiveness, Decide Closure, Next Cadence or Pivot
+Artifacts / Outcomes: Value Realization Assessment, Adaptation / Re-Tailoring Decision</bpmn:documentation>
+      <bpmn:incoming>Flow_Join_to_1_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_1_3_to_Adapt</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_1_3_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_3_1" name="Input: Accepted Deliverables &amp; Outcomes" dataObjectRef="DataObj_In_1_3_1"/>
+      <bpmn:dataObject id="DataObj_In_1_3_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_3_2" name="Input: Performance Dashboards &amp; Forecasts" dataObjectRef="DataObj_In_1_3_2"/>
+      <bpmn:dataObject id="DataObj_In_1_3_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_3_3" name="Input: Risk Posture &amp; Stakeholder Feedback" dataObjectRef="DataObj_In_1_3_3"/>
+      <bpmn:dataObject id="DataObj_Out_1_3_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_1_3_1" name="Outcome: Value Realization Assessment" dataObjectRef="DataObj_Out_1_3_1"/>
+      <bpmn:dataObject id="DataObj_Out_1_3_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_1_3_2" name="Outcome: Adaptation / Re-Tailoring Decision" dataObjectRef="DataObj_Out_1_3_2"/>
+      <bpmn:startEvent id="Start_1_3" name="Start 1.3">
+        <bpmn:outgoing>Flow_1_3_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_1_3_1" name="1.3.1 Evaluate Benefits &amp; Strategic Alignment">
+        <bpmn:documentation>PMBOK 7th Ed. 1.3.1: Evaluate Benefits &amp; Strategic Alignment
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #4 Value, #5 Systems Thinking, #11 Adaptability &amp; Resiliency, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_3_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_3_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_3_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_1_3">
+          <bpmn:inputSet id="InSet_1_3">
+            <bpmn:dataInputRefs>DataIn_1_3_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_1_3_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_1_3_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_1_3"/>
+          <bpmn:dataInput id="DataIn_1_3_1"/>
+          <bpmn:dataInput id="DataIn_1_3_2"/>
+          <bpmn:dataInput id="DataIn_1_3_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_1_3_1">
+          <bpmn:sourceRef>DataObjRef_In_1_3_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_3_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_1_3_2">
+          <bpmn:sourceRef>DataObjRef_In_1_3_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_3_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_1_3_3">
+          <bpmn:sourceRef>DataObjRef_In_1_3_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_3_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_1_3_2" name="1.3.2 Review Tailoring &amp; Process Effectiveness">
+        <bpmn:documentation>PMBOK 7th Ed. 1.3.2: Review Tailoring &amp; Process Effectiveness
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #4 Value, #5 Systems Thinking, #11 Adaptability &amp; Resiliency, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_3_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_3_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_3_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_1_3_3" name="1.3.3 Decide Closure, Next Cadence or Pivot">
+        <bpmn:documentation>PMBOK 7th Ed. 1.3.3: Decide Closure, Next Cadence or Pivot
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #4 Value, #5 Systems Thinking, #11 Adaptability &amp; Resiliency, #12 Change</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_3_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_3_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_3_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_1_3">
+          <bpmn:inputSet id="InSet_Empty_1_3"/>
+          <bpmn:outputSet id="OutSet_1_3">
+            <bpmn:dataOutputRefs>DataOut_1_3_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_1_3_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_1_3_1"/>
+          <bpmn:dataOutput id="DataOut_1_3_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_1_3_1">
+          <bpmn:sourceRef>DataOut_1_3_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_1_3_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_1_3_2">
+          <bpmn:sourceRef>DataOut_1_3_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_1_3_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_1_3" name="End 1.3">
+        <bpmn:incoming>Flow_1_3_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1_3_1" sourceRef="Start_1_3" targetRef="Step_1_3_1"/>
+      <bpmn:sequenceFlow id="Flow_1_3_2" sourceRef="Step_1_3_1" targetRef="Step_1_3_2"/>
+      <bpmn:sequenceFlow id="Flow_1_3_3" sourceRef="Step_1_3_2" targetRef="Step_1_3_3"/>
+      <bpmn:sequenceFlow id="Flow_1_3_4" sourceRef="Step_1_3_3" targetRef="End_1_3"/>
+      <bpmn:textAnnotation id="TextAnnotation_1_3">
+        <bpmn:text>Principles: #4 Value, #5 Systems Thinking, #11 Adaptability &amp; Resiliency, #12 Change
+Desired Outcome: Review consolidated domain telemetry and delivered outcomes against strategic value targets to decide between closure, next increment, or re-tailoring.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_1_3" sourceRef="Step_1_3_1" targetRef="TextAnnotation_1_3"/>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_1_4" name="1.4 Transition Deliverables &amp; Close Value Cycle">
+      <bpmn:documentation>[PMBOK® Guide 7th Edition — Section 1.4]
+Domain / Stage: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #1 Stewardship, #4 Value, #12 Change, #3 Stakeholders
+Desired Outcome: Complete operational handover, archive organizational knowledge, release resources, and transition ongoing benefits tracking to operations.
+Inputs / Context: Value Realization Assessment, Accepted Deliverables &amp; Closed Contracts, Lessons Learned &amp; Governance Records
+Key Activities: Confirm Operational Readiness &amp; Handover, Archive Knowledge &amp; Close Procurements, Transition Benefits Tracking to Operations
+Artifacts / Outcomes: Operational Product / Service Handover, Final Value Report &amp; Archived Knowledge</bpmn:documentation>
+      <bpmn:incoming>Flow_Value_Realized</bpmn:incoming>
+      <bpmn:outgoing>Flow_1_4_to_End</bpmn:outgoing>
+      <bpmn:dataObject id="DataObj_In_1_4_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_4_1" name="Input: Value Realization Assessment" dataObjectRef="DataObj_In_1_4_1"/>
+      <bpmn:dataObject id="DataObj_In_1_4_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_4_2" name="Input: Accepted Deliverables &amp; Closed Contracts" dataObjectRef="DataObj_In_1_4_2"/>
+      <bpmn:dataObject id="DataObj_In_1_4_3"/>
+      <bpmn:dataObjectReference id="DataObjRef_In_1_4_3" name="Input: Lessons Learned &amp; Governance Records" dataObjectRef="DataObj_In_1_4_3"/>
+      <bpmn:dataObject id="DataObj_Out_1_4_1"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_1_4_1" name="Outcome: Operational Product / Service Handover" dataObjectRef="DataObj_Out_1_4_1"/>
+      <bpmn:dataObject id="DataObj_Out_1_4_2"/>
+      <bpmn:dataObjectReference id="DataObjRef_Out_1_4_2" name="Outcome: Final Value Report &amp; Archived Knowledge" dataObjectRef="DataObj_Out_1_4_2"/>
+      <bpmn:startEvent id="Start_1_4" name="Start 1.4">
+        <bpmn:outgoing>Flow_1_4_1</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:userTask id="Step_1_4_1" name="1.4.1 Confirm Operational Readiness &amp; Handover">
+        <bpmn:documentation>PMBOK 7th Ed. 1.4.1: Confirm Operational Readiness &amp; Handover
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #1 Stewardship, #4 Value, #12 Change, #3 Stakeholders</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_4_Step_1"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_4_1</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_4_2</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_In_1_4">
+          <bpmn:inputSet id="InSet_1_4">
+            <bpmn:dataInputRefs>DataIn_1_4_1</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_1_4_2</bpmn:dataInputRefs>
+            <bpmn:dataInputRefs>DataIn_1_4_3</bpmn:dataInputRefs>
+          </bpmn:inputSet>
+          <bpmn:outputSet id="OutSet_Empty_1_4"/>
+          <bpmn:dataInput id="DataIn_1_4_1"/>
+          <bpmn:dataInput id="DataIn_1_4_2"/>
+          <bpmn:dataInput id="DataIn_1_4_3"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataInputAssociation id="DIA_1_4_1">
+          <bpmn:sourceRef>DataObjRef_In_1_4_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_4_1</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_1_4_2">
+          <bpmn:sourceRef>DataObjRef_In_1_4_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_4_2</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+        <bpmn:dataInputAssociation id="DIA_1_4_3">
+          <bpmn:sourceRef>DataObjRef_In_1_4_3</bpmn:sourceRef>
+          <bpmn:targetRef>DataIn_1_4_3</bpmn:targetRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_1_4_2" name="1.4.2 Archive Knowledge &amp; Close Procurements">
+        <bpmn:documentation>PMBOK 7th Ed. 1.4.2: Archive Knowledge &amp; Close Procurements
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #1 Stewardship, #4 Value, #12 Change, #3 Stakeholders</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_4_Step_2"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_4_2</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_4_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Step_1_4_3" name="1.4.3 Transition Benefits Tracking to Operations">
+        <bpmn:documentation>PMBOK 7th Ed. 1.4.3: Transition Benefits Tracking to Operations
+Domain: 0. Value Delivery System &amp; Tailoring (12 Principles)
+Principles: #1 Stewardship, #4 Value, #12 Change, #3 Stakeholders</bpmn:documentation>
+        <bpmn:extensionElements>
+          <zeebe:userTask/>
+          <zeebe:formDefinition formId="Form_PMBOK7_1_4_Step_3"/>
+          <zeebe:assignmentDefinition assignee="= projectManager"/>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1_4_3</bpmn:incoming>
+        <bpmn:outgoing>Flow_1_4_4</bpmn:outgoing>
+        <bpmn:ioSpecification id="IOSpec_Out_1_4">
+          <bpmn:inputSet id="InSet_Empty_1_4"/>
+          <bpmn:outputSet id="OutSet_1_4">
+            <bpmn:dataOutputRefs>DataOut_1_4_1</bpmn:dataOutputRefs>
+            <bpmn:dataOutputRefs>DataOut_1_4_2</bpmn:dataOutputRefs>
+          </bpmn:outputSet>
+          <bpmn:dataOutput id="DataOut_1_4_1"/>
+          <bpmn:dataOutput id="DataOut_1_4_2"/>
+        </bpmn:ioSpecification>
+        <bpmn:dataOutputAssociation id="DOA_1_4_1">
+          <bpmn:sourceRef>DataOut_1_4_1</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_1_4_1</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="DOA_1_4_2">
+          <bpmn:sourceRef>DataOut_1_4_2</bpmn:sourceRef>
+          <bpmn:targetRef>DataObjRef_Out_1_4_2</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:userTask>
+      <bpmn:endEvent id="End_1_4" name="End 1.4">
+        <bpmn:incoming>Flow_1_4_4</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1_4_1" sourceRef="Start_1_4" targetRef="Step_1_4_1"/>
+      <bpmn:sequenceFlow id="Flow_1_4_2" sourceRef="Step_1_4_1" targetRef="Step_1_4_2"/>
+      <bpmn:sequenceFlow id="Flow_1_4_3" sourceRef="Step_1_4_2" targetRef="Step_1_4_3"/>
+      <bpmn:sequenceFlow id="Flow_1_4_4" sourceRef="Step_1_4_3" targetRef="End_1_4"/>
+      <bpmn:textAnnotation id="TextAnnotation_1_4">
+        <bpmn:text>Principles: #1 Stewardship, #4 Value, #12 Change, #3 Stakeholders
+Desired Outcome: Complete operational handover, archive organizational knowledge, release resources, and transition ongoing benefits tracking to operations.</bpmn:text>
+      </bpmn:textAnnotation>
+      <bpmn:association id="Association_1_4" sourceRef="Step_1_4_1" targetRef="TextAnnotation_1_4"/>
+    </bpmn:subProcess>
+    <bpmn:startEvent id="StartEvent_1" name="Strategy &amp;
+Value Need">
+      <bpmn:outgoing>Flow_Start_1_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="GW_Value_Gate" name="Value Mandate
+Approved?" default="Flow_Value_Yes">
+      <bpmn:incoming>Flow_1_1_to_Gate</bpmn:incoming>
+      <bpmn:outgoing>Flow_Value_No</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Value_Yes</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="EndEvent_Cancelled" name="Initiative
+Deferred">
+      <bpmn:incoming>Flow_Value_No</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:parallelGateway id="GW_Domains_Fork" name="Activate 8
+Domains">
+      <bpmn:incoming>Flow_1_2_to_Fork</bpmn:incoming>
+      <bpmn:incoming>Flow_Adapt_NextCadence</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainFork_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_DomainFork_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_DomainFork_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_DomainFork_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_DomainFork_5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_DomainFork_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_DomainFork_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_DomainFork_8</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:parallelGateway id="GW_Domains_Join" name="Consolidate
+Outcomes">
+      <bpmn:incoming>Flow_DomainJoin_1</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainJoin_2</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainJoin_3</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainJoin_4</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainJoin_5</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainJoin_6</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainJoin_7</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainJoin_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_Join_to_1_3</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="GW_Adapt_Gate" name="Value &amp;
+Adaptation?" default="Flow_Value_Realized">
+      <bpmn:incoming>Flow_1_3_to_Adapt</bpmn:incoming>
+      <bpmn:outgoing>Flow_Adapt_Retaior</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Adapt_NextCadence</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Value_Realized</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="EndEvent_Closed" name="Value Realized
+&amp; Closed">
+      <bpmn:incoming>Flow_1_4_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_1_1" sourceRef="StartEvent_1" targetRef="SubProcess_1_1"/>
+    <bpmn:sequenceFlow id="Flow_1_1_to_Gate" sourceRef="SubProcess_1_1" targetRef="GW_Value_Gate"/>
+    <bpmn:sequenceFlow id="Flow_Value_No" sourceRef="GW_Value_Gate" targetRef="EndEvent_Cancelled" name="No">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= valueAuthorized = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Value_Yes" sourceRef="GW_Value_Gate" targetRef="SubProcess_1_2" name="Yes"/>
+    <bpmn:sequenceFlow id="Flow_1_2_to_Fork" sourceRef="SubProcess_1_2" targetRef="GW_Domains_Fork"/>
+    <bpmn:sequenceFlow id="Flow_DomainFork_1" sourceRef="GW_Domains_Fork" targetRef="SubProcess_2_1"/>
+    <bpmn:sequenceFlow id="Flow_DomainJoin_1" sourceRef="SubProcess_2_1" targetRef="GW_Domains_Join"/>
+    <bpmn:sequenceFlow id="Flow_DomainFork_2" sourceRef="GW_Domains_Fork" targetRef="SubProcess_2_2"/>
+    <bpmn:sequenceFlow id="Flow_DomainJoin_2" sourceRef="SubProcess_2_2" targetRef="GW_Domains_Join"/>
+    <bpmn:sequenceFlow id="Flow_DomainFork_3" sourceRef="GW_Domains_Fork" targetRef="SubProcess_2_3"/>
+    <bpmn:sequenceFlow id="Flow_DomainJoin_3" sourceRef="SubProcess_2_3" targetRef="GW_Domains_Join"/>
+    <bpmn:sequenceFlow id="Flow_DomainFork_4" sourceRef="GW_Domains_Fork" targetRef="SubProcess_2_4"/>
+    <bpmn:sequenceFlow id="Flow_DomainJoin_4" sourceRef="SubProcess_2_4" targetRef="GW_Domains_Join"/>
+    <bpmn:sequenceFlow id="Flow_DomainFork_5" sourceRef="GW_Domains_Fork" targetRef="SubProcess_2_5"/>
+    <bpmn:sequenceFlow id="Flow_DomainJoin_5" sourceRef="SubProcess_2_5" targetRef="GW_Domains_Join"/>
+    <bpmn:sequenceFlow id="Flow_DomainFork_6" sourceRef="GW_Domains_Fork" targetRef="SubProcess_2_6"/>
+    <bpmn:sequenceFlow id="Flow_DomainJoin_6" sourceRef="SubProcess_2_6" targetRef="GW_Domains_Join"/>
+    <bpmn:sequenceFlow id="Flow_DomainFork_7" sourceRef="GW_Domains_Fork" targetRef="SubProcess_2_7"/>
+    <bpmn:sequenceFlow id="Flow_DomainJoin_7" sourceRef="SubProcess_2_7" targetRef="GW_Domains_Join"/>
+    <bpmn:sequenceFlow id="Flow_DomainFork_8" sourceRef="GW_Domains_Fork" targetRef="SubProcess_2_8"/>
+    <bpmn:sequenceFlow id="Flow_DomainJoin_8" sourceRef="SubProcess_2_8" targetRef="GW_Domains_Join"/>
+    <bpmn:sequenceFlow id="Flow_Join_to_1_3" sourceRef="GW_Domains_Join" targetRef="SubProcess_1_3"/>
+    <bpmn:sequenceFlow id="Flow_1_3_to_Adapt" sourceRef="SubProcess_1_3" targetRef="GW_Adapt_Gate"/>
+    <bpmn:sequenceFlow id="Flow_Adapt_Retaior" sourceRef="GW_Adapt_Gate" targetRef="SubProcess_1_2" name="Re-Tailor">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= adaptationMode = &quot;retailor&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Adapt_NextCadence" sourceRef="GW_Adapt_Gate" targetRef="GW_Domains_Fork" name="Next Cadence">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">= adaptationMode = &quot;iterate&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Value_Realized" sourceRef="GW_Adapt_Gate" targetRef="SubProcess_1_4" name="Value Realized"/>
+    <bpmn:sequenceFlow id="Flow_1_4_to_End" sourceRef="SubProcess_1_4" targetRef="EndEvent_Closed"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_PMBOK_7th">
+    <bpmndi:BPMNPlane id="BPMNPlane_PMBOK_7th" bpmnElement="Collaboration_PMBOK_7th">
+      <bpmndi:BPMNShape id="Participant_PMBOK_7th_di" bpmnElement="Participant_PMBOK_7th" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="5640" height="3785"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Gov_di" bpmnElement="Lane_Gov" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="5610" height="585"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PD_1_di" bpmnElement="Lane_PD_1" isHorizontal="true">
+        <dc:Bounds x="190" y="665" width="5610" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PD_2_di" bpmnElement="Lane_PD_2" isHorizontal="true">
+        <dc:Bounds x="190" y="1065" width="5610" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PD_3_di" bpmnElement="Lane_PD_3" isHorizontal="true">
+        <dc:Bounds x="190" y="1465" width="5610" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PD_4_di" bpmnElement="Lane_PD_4" isHorizontal="true">
+        <dc:Bounds x="190" y="1865" width="5610" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PD_5_di" bpmnElement="Lane_PD_5" isHorizontal="true">
+        <dc:Bounds x="190" y="2265" width="5610" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PD_6_di" bpmnElement="Lane_PD_6" isHorizontal="true">
+        <dc:Bounds x="190" y="2665" width="5610" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PD_7_di" bpmnElement="Lane_PD_7" isHorizontal="true">
+        <dc:Bounds x="190" y="3065" width="5610" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PD_8_di" bpmnElement="Lane_PD_8" isHorizontal="true">
+        <dc:Bounds x="190" y="3465" width="5610" height="400"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_1_1_di" bpmnElement="SubProcess_1_1" isExpanded="true">
+        <dc:Bounds x="530" y="275" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_1_2_di" bpmnElement="SubProcess_1_2" isExpanded="true">
+        <dc:Bounds x="1370" y="275" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_2_1_di" bpmnElement="SubProcess_2_1" isExpanded="true">
+        <dc:Bounds x="2460" y="687" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_2_2_di" bpmnElement="SubProcess_2_2" isExpanded="true">
+        <dc:Bounds x="2460" y="1087" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_2_3_di" bpmnElement="SubProcess_2_3" isExpanded="true">
+        <dc:Bounds x="2460" y="1487" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_2_4_di" bpmnElement="SubProcess_2_4" isExpanded="true">
+        <dc:Bounds x="2460" y="1887" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_2_5_di" bpmnElement="SubProcess_2_5" isExpanded="true">
+        <dc:Bounds x="3220" y="2287" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_2_6_di" bpmnElement="SubProcess_2_6" isExpanded="true">
+        <dc:Bounds x="3220" y="2687" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_2_7_di" bpmnElement="SubProcess_2_7" isExpanded="true">
+        <dc:Bounds x="3220" y="3087" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_2_8_di" bpmnElement="SubProcess_2_8" isExpanded="true">
+        <dc:Bounds x="3220" y="3487" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_1_3_di" bpmnElement="SubProcess_1_3" isExpanded="true">
+        <dc:Bounds x="4100" y="275" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_1_4_di" bpmnElement="SubProcess_1_4" isExpanded="true">
+        <dc:Bounds x="4960" y="275" width="660" height="355"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="445" y="434" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="425" y="474" width="90" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Value_Gate_di" bpmnElement="GW_Value_Gate" isMarkerVisible="true">
+        <dc:Bounds x="1250" y="427" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1230" y="481" width="90" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Cancelled_di" bpmnElement="EndEvent_Cancelled">
+        <dc:Bounds x="1257" y="315" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1237" y="355" width="90" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Domains_Fork_di" bpmnElement="GW_Domains_Fork">
+        <dc:Bounds x="2105" y="427" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2085" y="481" width="90" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Domains_Join_di" bpmnElement="GW_Domains_Join">
+        <dc:Bounds x="3985" y="427" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3965" y="481" width="90" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Adapt_Gate_di" bpmnElement="GW_Adapt_Gate" isMarkerVisible="true">
+        <dc:Bounds x="4825" y="427" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4805" y="481" width="90" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Closed_di" bpmnElement="EndEvent_Closed">
+        <dc:Bounds x="5690" y="434" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5670" y="474" width="90" height="28"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1_1_di" bpmnElement="TextAnnotation_1_1">
+        <dc:Bounds x="550" y="309" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_1_1_di" bpmnElement="DataObjRef_In_1_1_1">
+        <dc:Bounds x="595" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="637" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_1_2_di" bpmnElement="DataObjRef_In_1_1_2">
+        <dc:Bounds x="787" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="829" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_1_3_di" bpmnElement="DataObjRef_In_1_1_3">
+        <dc:Bounds x="979" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1021" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_1_1_di" bpmnElement="Start_1_1">
+        <dc:Bounds x="548" y="479" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="534" y="517" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_1_1_di" bpmnElement="Step_1_1_1">
+        <dc:Bounds x="612" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_1_2_di" bpmnElement="Step_1_1_2">
+        <dc:Bounds x="786" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_1_3_di" bpmnElement="Step_1_1_3">
+        <dc:Bounds x="960" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_1_1_di" bpmnElement="End_1_1">
+        <dc:Bounds x="1134" y="479" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1120" y="517" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_1_1_1_di" bpmnElement="DataObjRef_Out_1_1_1">
+        <dc:Bounds x="670" y="561" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="712" y="567" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_1_1_2_di" bpmnElement="DataObjRef_Out_1_1_2">
+        <dc:Bounds x="905" y="561" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="947" y="567" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1_2_di" bpmnElement="TextAnnotation_1_2">
+        <dc:Bounds x="1390" y="309" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_2_1_di" bpmnElement="DataObjRef_In_1_2_1">
+        <dc:Bounds x="1435" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1477" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_2_2_di" bpmnElement="DataObjRef_In_1_2_2">
+        <dc:Bounds x="1627" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1669" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_2_3_di" bpmnElement="DataObjRef_In_1_2_3">
+        <dc:Bounds x="1819" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1861" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_1_2_di" bpmnElement="Start_1_2">
+        <dc:Bounds x="1388" y="479" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1374" y="517" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_2_1_di" bpmnElement="Step_1_2_1">
+        <dc:Bounds x="1452" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_2_2_di" bpmnElement="Step_1_2_2">
+        <dc:Bounds x="1626" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_2_3_di" bpmnElement="Step_1_2_3">
+        <dc:Bounds x="1800" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_1_2_di" bpmnElement="End_1_2">
+        <dc:Bounds x="1974" y="479" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1960" y="517" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_1_2_1_di" bpmnElement="DataObjRef_Out_1_2_1">
+        <dc:Bounds x="1510" y="561" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1552" y="567" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_1_2_2_di" bpmnElement="DataObjRef_Out_1_2_2">
+        <dc:Bounds x="1745" y="561" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1787" y="567" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_2_1_di" bpmnElement="TextAnnotation_2_1">
+        <dc:Bounds x="2480" y="721" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_1_1_di" bpmnElement="DataObjRef_In_2_1_1">
+        <dc:Bounds x="2525" y="787" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2567" y="793" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_1_2_di" bpmnElement="DataObjRef_In_2_1_2">
+        <dc:Bounds x="2717" y="787" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2759" y="793" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_1_3_di" bpmnElement="DataObjRef_In_2_1_3">
+        <dc:Bounds x="2909" y="787" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2951" y="793" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_2_1_di" bpmnElement="Start_2_1">
+        <dc:Bounds x="2478" y="891" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2464" y="929" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_1_1_di" bpmnElement="Step_2_1_1">
+        <dc:Bounds x="2542" y="872" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_1_2_di" bpmnElement="Step_2_1_2">
+        <dc:Bounds x="2716" y="872" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_1_3_di" bpmnElement="Step_2_1_3">
+        <dc:Bounds x="2890" y="872" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_2_1_di" bpmnElement="End_2_1">
+        <dc:Bounds x="3064" y="891" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3050" y="929" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_1_1_di" bpmnElement="DataObjRef_Out_2_1_1">
+        <dc:Bounds x="2600" y="973" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2642" y="979" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_1_2_di" bpmnElement="DataObjRef_Out_2_1_2">
+        <dc:Bounds x="2835" y="973" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2877" y="979" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_2_2_di" bpmnElement="TextAnnotation_2_2">
+        <dc:Bounds x="2480" y="1121" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_2_1_di" bpmnElement="DataObjRef_In_2_2_1">
+        <dc:Bounds x="2525" y="1187" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2567" y="1193" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_2_2_di" bpmnElement="DataObjRef_In_2_2_2">
+        <dc:Bounds x="2717" y="1187" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2759" y="1193" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_2_3_di" bpmnElement="DataObjRef_In_2_2_3">
+        <dc:Bounds x="2909" y="1187" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2951" y="1193" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_2_2_di" bpmnElement="Start_2_2">
+        <dc:Bounds x="2478" y="1291" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2464" y="1329" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_2_1_di" bpmnElement="Step_2_2_1">
+        <dc:Bounds x="2542" y="1272" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_2_2_di" bpmnElement="Step_2_2_2">
+        <dc:Bounds x="2716" y="1272" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_2_3_di" bpmnElement="Step_2_2_3">
+        <dc:Bounds x="2890" y="1272" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_2_2_di" bpmnElement="End_2_2">
+        <dc:Bounds x="3064" y="1291" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3050" y="1329" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_2_1_di" bpmnElement="DataObjRef_Out_2_2_1">
+        <dc:Bounds x="2600" y="1373" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2642" y="1379" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_2_2_di" bpmnElement="DataObjRef_Out_2_2_2">
+        <dc:Bounds x="2835" y="1373" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2877" y="1379" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_2_3_di" bpmnElement="TextAnnotation_2_3">
+        <dc:Bounds x="2480" y="1521" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_3_1_di" bpmnElement="DataObjRef_In_2_3_1">
+        <dc:Bounds x="2525" y="1587" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2567" y="1593" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_3_2_di" bpmnElement="DataObjRef_In_2_3_2">
+        <dc:Bounds x="2717" y="1587" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2759" y="1593" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_3_3_di" bpmnElement="DataObjRef_In_2_3_3">
+        <dc:Bounds x="2909" y="1587" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2951" y="1593" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_2_3_di" bpmnElement="Start_2_3">
+        <dc:Bounds x="2478" y="1691" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2464" y="1729" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_3_1_di" bpmnElement="Step_2_3_1">
+        <dc:Bounds x="2542" y="1672" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_3_2_di" bpmnElement="Step_2_3_2">
+        <dc:Bounds x="2716" y="1672" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_3_3_di" bpmnElement="Step_2_3_3">
+        <dc:Bounds x="2890" y="1672" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_2_3_di" bpmnElement="End_2_3">
+        <dc:Bounds x="3064" y="1691" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3050" y="1729" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_3_1_di" bpmnElement="DataObjRef_Out_2_3_1">
+        <dc:Bounds x="2600" y="1773" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2642" y="1779" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_3_2_di" bpmnElement="DataObjRef_Out_2_3_2">
+        <dc:Bounds x="2835" y="1773" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2877" y="1779" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_2_4_di" bpmnElement="TextAnnotation_2_4">
+        <dc:Bounds x="2480" y="1921" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_4_1_di" bpmnElement="DataObjRef_In_2_4_1">
+        <dc:Bounds x="2525" y="1987" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2567" y="1993" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_4_2_di" bpmnElement="DataObjRef_In_2_4_2">
+        <dc:Bounds x="2717" y="1987" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2759" y="1993" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_4_3_di" bpmnElement="DataObjRef_In_2_4_3">
+        <dc:Bounds x="2909" y="1987" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2951" y="1993" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_2_4_di" bpmnElement="Start_2_4">
+        <dc:Bounds x="2478" y="2091" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2464" y="2129" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_4_1_di" bpmnElement="Step_2_4_1">
+        <dc:Bounds x="2542" y="2072" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_4_2_di" bpmnElement="Step_2_4_2">
+        <dc:Bounds x="2716" y="2072" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_4_3_di" bpmnElement="Step_2_4_3">
+        <dc:Bounds x="2890" y="2072" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_2_4_di" bpmnElement="End_2_4">
+        <dc:Bounds x="3064" y="2091" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3050" y="2129" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_4_1_di" bpmnElement="DataObjRef_Out_2_4_1">
+        <dc:Bounds x="2600" y="2173" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2642" y="2179" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_4_2_di" bpmnElement="DataObjRef_Out_2_4_2">
+        <dc:Bounds x="2835" y="2173" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2877" y="2179" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_2_5_di" bpmnElement="TextAnnotation_2_5">
+        <dc:Bounds x="3240" y="2321" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_5_1_di" bpmnElement="DataObjRef_In_2_5_1">
+        <dc:Bounds x="3285" y="2387" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3327" y="2393" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_5_2_di" bpmnElement="DataObjRef_In_2_5_2">
+        <dc:Bounds x="3477" y="2387" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3519" y="2393" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_5_3_di" bpmnElement="DataObjRef_In_2_5_3">
+        <dc:Bounds x="3669" y="2387" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3711" y="2393" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_2_5_di" bpmnElement="Start_2_5">
+        <dc:Bounds x="3238" y="2491" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3224" y="2529" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_5_1_di" bpmnElement="Step_2_5_1">
+        <dc:Bounds x="3302" y="2472" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_5_2_di" bpmnElement="Step_2_5_2">
+        <dc:Bounds x="3476" y="2472" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_5_3_di" bpmnElement="Step_2_5_3">
+        <dc:Bounds x="3650" y="2472" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_2_5_di" bpmnElement="End_2_5">
+        <dc:Bounds x="3824" y="2491" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3810" y="2529" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_5_1_di" bpmnElement="DataObjRef_Out_2_5_1">
+        <dc:Bounds x="3360" y="2573" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3402" y="2579" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_5_2_di" bpmnElement="DataObjRef_Out_2_5_2">
+        <dc:Bounds x="3595" y="2573" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3637" y="2579" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_2_6_di" bpmnElement="TextAnnotation_2_6">
+        <dc:Bounds x="3240" y="2721" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_6_1_di" bpmnElement="DataObjRef_In_2_6_1">
+        <dc:Bounds x="3285" y="2787" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3327" y="2793" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_6_2_di" bpmnElement="DataObjRef_In_2_6_2">
+        <dc:Bounds x="3477" y="2787" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3519" y="2793" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_6_3_di" bpmnElement="DataObjRef_In_2_6_3">
+        <dc:Bounds x="3669" y="2787" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3711" y="2793" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_2_6_di" bpmnElement="Start_2_6">
+        <dc:Bounds x="3238" y="2891" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3224" y="2929" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_6_1_di" bpmnElement="Step_2_6_1">
+        <dc:Bounds x="3302" y="2872" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_6_2_di" bpmnElement="Step_2_6_2">
+        <dc:Bounds x="3476" y="2872" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_6_3_di" bpmnElement="Step_2_6_3">
+        <dc:Bounds x="3650" y="2872" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_2_6_di" bpmnElement="End_2_6">
+        <dc:Bounds x="3824" y="2891" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3810" y="2929" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_6_1_di" bpmnElement="DataObjRef_Out_2_6_1">
+        <dc:Bounds x="3360" y="2973" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3402" y="2979" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_6_2_di" bpmnElement="DataObjRef_Out_2_6_2">
+        <dc:Bounds x="3595" y="2973" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3637" y="2979" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_2_7_di" bpmnElement="TextAnnotation_2_7">
+        <dc:Bounds x="3240" y="3121" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_7_1_di" bpmnElement="DataObjRef_In_2_7_1">
+        <dc:Bounds x="3285" y="3187" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3327" y="3193" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_7_2_di" bpmnElement="DataObjRef_In_2_7_2">
+        <dc:Bounds x="3477" y="3187" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3519" y="3193" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_7_3_di" bpmnElement="DataObjRef_In_2_7_3">
+        <dc:Bounds x="3669" y="3187" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3711" y="3193" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_2_7_di" bpmnElement="Start_2_7">
+        <dc:Bounds x="3238" y="3291" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3224" y="3329" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_7_1_di" bpmnElement="Step_2_7_1">
+        <dc:Bounds x="3302" y="3272" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_7_2_di" bpmnElement="Step_2_7_2">
+        <dc:Bounds x="3476" y="3272" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_7_3_di" bpmnElement="Step_2_7_3">
+        <dc:Bounds x="3650" y="3272" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_2_7_di" bpmnElement="End_2_7">
+        <dc:Bounds x="3824" y="3291" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3810" y="3329" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_7_1_di" bpmnElement="DataObjRef_Out_2_7_1">
+        <dc:Bounds x="3360" y="3373" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3402" y="3379" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_7_2_di" bpmnElement="DataObjRef_Out_2_7_2">
+        <dc:Bounds x="3595" y="3373" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3637" y="3379" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_2_8_di" bpmnElement="TextAnnotation_2_8">
+        <dc:Bounds x="3240" y="3521" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_8_1_di" bpmnElement="DataObjRef_In_2_8_1">
+        <dc:Bounds x="3285" y="3587" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3327" y="3593" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_8_2_di" bpmnElement="DataObjRef_In_2_8_2">
+        <dc:Bounds x="3477" y="3587" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3519" y="3593" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_2_8_3_di" bpmnElement="DataObjRef_In_2_8_3">
+        <dc:Bounds x="3669" y="3587" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3711" y="3593" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_2_8_di" bpmnElement="Start_2_8">
+        <dc:Bounds x="3238" y="3691" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3224" y="3729" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_8_1_di" bpmnElement="Step_2_8_1">
+        <dc:Bounds x="3302" y="3672" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_8_2_di" bpmnElement="Step_2_8_2">
+        <dc:Bounds x="3476" y="3672" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_2_8_3_di" bpmnElement="Step_2_8_3">
+        <dc:Bounds x="3650" y="3672" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_2_8_di" bpmnElement="End_2_8">
+        <dc:Bounds x="3824" y="3691" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3810" y="3729" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_8_1_di" bpmnElement="DataObjRef_Out_2_8_1">
+        <dc:Bounds x="3360" y="3773" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3402" y="3779" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_2_8_2_di" bpmnElement="DataObjRef_Out_2_8_2">
+        <dc:Bounds x="3595" y="3773" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3637" y="3779" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1_3_di" bpmnElement="TextAnnotation_1_3">
+        <dc:Bounds x="4120" y="309" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_3_1_di" bpmnElement="DataObjRef_In_1_3_1">
+        <dc:Bounds x="4165" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4207" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_3_2_di" bpmnElement="DataObjRef_In_1_3_2">
+        <dc:Bounds x="4357" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4399" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_3_3_di" bpmnElement="DataObjRef_In_1_3_3">
+        <dc:Bounds x="4549" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4591" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_1_3_di" bpmnElement="Start_1_3">
+        <dc:Bounds x="4118" y="479" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4104" y="517" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_3_1_di" bpmnElement="Step_1_3_1">
+        <dc:Bounds x="4182" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_3_2_di" bpmnElement="Step_1_3_2">
+        <dc:Bounds x="4356" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_3_3_di" bpmnElement="Step_1_3_3">
+        <dc:Bounds x="4530" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_1_3_di" bpmnElement="End_1_3">
+        <dc:Bounds x="4704" y="479" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4690" y="517" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_1_3_1_di" bpmnElement="DataObjRef_Out_1_3_1">
+        <dc:Bounds x="4240" y="561" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4282" y="567" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_1_3_2_di" bpmnElement="DataObjRef_Out_1_3_2">
+        <dc:Bounds x="4475" y="561" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4517" y="567" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1_4_di" bpmnElement="TextAnnotation_1_4">
+        <dc:Bounds x="4980" y="309" width="620" height="54"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_4_1_di" bpmnElement="DataObjRef_In_1_4_1">
+        <dc:Bounds x="5025" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5067" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_4_2_di" bpmnElement="DataObjRef_In_1_4_2">
+        <dc:Bounds x="5217" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5259" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_In_1_4_3_di" bpmnElement="DataObjRef_In_1_4_3">
+        <dc:Bounds x="5409" y="375" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5451" y="381" width="142" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_1_4_di" bpmnElement="Start_1_4">
+        <dc:Bounds x="4978" y="479" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4964" y="517" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_4_1_di" bpmnElement="Step_1_4_1">
+        <dc:Bounds x="5042" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_4_2_di" bpmnElement="Step_1_4_2">
+        <dc:Bounds x="5216" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Step_1_4_3_di" bpmnElement="Step_1_4_3">
+        <dc:Bounds x="5390" y="460" width="150" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_1_4_di" bpmnElement="End_1_4">
+        <dc:Bounds x="5564" y="479" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5550" y="517" width="64" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_1_4_1_di" bpmnElement="DataObjRef_Out_1_4_1">
+        <dc:Bounds x="5100" y="561" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5142" y="567" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DataObjRef_Out_1_4_2_di" bpmnElement="DataObjRef_Out_1_4_2">
+        <dc:Bounds x="5335" y="561" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5377" y="567" width="180" height="38"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Group_PG_1_di" bpmnElement="Group_PG_1">
+        <dc:Bounds x="420" y="38" width="905" height="3837"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="430" y="44" width="885" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Group_PG_2_di" bpmnElement="Group_PG_2">
+        <dc:Bounds x="1340" y="38" width="725" height="3837"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1350" y="44" width="705" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Group_PG_3_di" bpmnElement="Group_PG_3">
+        <dc:Bounds x="2080" y="38" width="1975" height="3837"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2090" y="44" width="1955" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Group_PG_4_di" bpmnElement="Group_PG_4">
+        <dc:Bounds x="4070" y="38" width="1695" height="3837"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4080" y="44" width="1675" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_1_1_di" bpmnElement="Flow_Start_1_1">
+        <di:waypoint x="481" y="452"/>
+        <di:waypoint x="530" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_1_to_Gate_di" bpmnElement="Flow_1_1_to_Gate">
+        <di:waypoint x="1190" y="452"/>
+        <di:waypoint x="1250" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Value_No_di" bpmnElement="Flow_Value_No">
+        <di:waypoint x="1275" y="427"/>
+        <di:waypoint x="1275" y="351"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1279" y="373" width="95" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Value_Yes_di" bpmnElement="Flow_Value_Yes">
+        <di:waypoint x="1300" y="452"/>
+        <di:waypoint x="1370" y="452"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1339" y="436" width="95" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_2_to_Fork_di" bpmnElement="Flow_1_2_to_Fork">
+        <di:waypoint x="2030" y="452"/>
+        <di:waypoint x="2105" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainFork_1_di" bpmnElement="Flow_DomainFork_1">
+        <di:waypoint x="2155" y="452"/>
+        <di:waypoint x="2215" y="452"/>
+        <di:waypoint x="2215" y="864"/>
+        <di:waypoint x="2460" y="864"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainJoin_1_di" bpmnElement="Flow_DomainJoin_1">
+        <di:waypoint x="3120" y="864"/>
+        <di:waypoint x="3935" y="864"/>
+        <di:waypoint x="3935" y="452"/>
+        <di:waypoint x="3985" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainFork_2_di" bpmnElement="Flow_DomainFork_2">
+        <di:waypoint x="2155" y="452"/>
+        <di:waypoint x="2215" y="452"/>
+        <di:waypoint x="2215" y="1264"/>
+        <di:waypoint x="2460" y="1264"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainJoin_2_di" bpmnElement="Flow_DomainJoin_2">
+        <di:waypoint x="3120" y="1264"/>
+        <di:waypoint x="3935" y="1264"/>
+        <di:waypoint x="3935" y="452"/>
+        <di:waypoint x="3985" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainFork_3_di" bpmnElement="Flow_DomainFork_3">
+        <di:waypoint x="2155" y="452"/>
+        <di:waypoint x="2215" y="452"/>
+        <di:waypoint x="2215" y="1664"/>
+        <di:waypoint x="2460" y="1664"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainJoin_3_di" bpmnElement="Flow_DomainJoin_3">
+        <di:waypoint x="3120" y="1664"/>
+        <di:waypoint x="3935" y="1664"/>
+        <di:waypoint x="3935" y="452"/>
+        <di:waypoint x="3985" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainFork_4_di" bpmnElement="Flow_DomainFork_4">
+        <di:waypoint x="2155" y="452"/>
+        <di:waypoint x="2215" y="452"/>
+        <di:waypoint x="2215" y="2064"/>
+        <di:waypoint x="2460" y="2064"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainJoin_4_di" bpmnElement="Flow_DomainJoin_4">
+        <di:waypoint x="3120" y="2064"/>
+        <di:waypoint x="3935" y="2064"/>
+        <di:waypoint x="3935" y="452"/>
+        <di:waypoint x="3985" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainFork_5_di" bpmnElement="Flow_DomainFork_5">
+        <di:waypoint x="2155" y="452"/>
+        <di:waypoint x="2215" y="452"/>
+        <di:waypoint x="2215" y="2464"/>
+        <di:waypoint x="3220" y="2464"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainJoin_5_di" bpmnElement="Flow_DomainJoin_5">
+        <di:waypoint x="3880" y="2464"/>
+        <di:waypoint x="3935" y="2464"/>
+        <di:waypoint x="3935" y="452"/>
+        <di:waypoint x="3985" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainFork_6_di" bpmnElement="Flow_DomainFork_6">
+        <di:waypoint x="2155" y="452"/>
+        <di:waypoint x="2215" y="452"/>
+        <di:waypoint x="2215" y="2864"/>
+        <di:waypoint x="3220" y="2864"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainJoin_6_di" bpmnElement="Flow_DomainJoin_6">
+        <di:waypoint x="3880" y="2864"/>
+        <di:waypoint x="3935" y="2864"/>
+        <di:waypoint x="3935" y="452"/>
+        <di:waypoint x="3985" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainFork_7_di" bpmnElement="Flow_DomainFork_7">
+        <di:waypoint x="2155" y="452"/>
+        <di:waypoint x="2215" y="452"/>
+        <di:waypoint x="2215" y="3264"/>
+        <di:waypoint x="3220" y="3264"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainJoin_7_di" bpmnElement="Flow_DomainJoin_7">
+        <di:waypoint x="3880" y="3264"/>
+        <di:waypoint x="3935" y="3264"/>
+        <di:waypoint x="3935" y="452"/>
+        <di:waypoint x="3985" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainFork_8_di" bpmnElement="Flow_DomainFork_8">
+        <di:waypoint x="2155" y="452"/>
+        <di:waypoint x="2215" y="452"/>
+        <di:waypoint x="2215" y="3664"/>
+        <di:waypoint x="3220" y="3664"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DomainJoin_8_di" bpmnElement="Flow_DomainJoin_8">
+        <di:waypoint x="3880" y="3664"/>
+        <di:waypoint x="3935" y="3664"/>
+        <di:waypoint x="3935" y="452"/>
+        <di:waypoint x="3985" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Join_to_1_3_di" bpmnElement="Flow_Join_to_1_3">
+        <di:waypoint x="4035" y="452"/>
+        <di:waypoint x="4100" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_3_to_Adapt_di" bpmnElement="Flow_1_3_to_Adapt">
+        <di:waypoint x="4760" y="452"/>
+        <di:waypoint x="4825" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Adapt_Retaior_di" bpmnElement="Flow_Adapt_Retaior">
+        <di:waypoint x="4850" y="427"/>
+        <di:waypoint x="4850" y="130"/>
+        <di:waypoint x="1700" y="130"/>
+        <di:waypoint x="1700" y="275"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4854" y="262" width="95" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Adapt_NextCadence_di" bpmnElement="Flow_Adapt_NextCadence">
+        <di:waypoint x="4850" y="477"/>
+        <di:waypoint x="4850" y="650"/>
+        <di:waypoint x="2130" y="650"/>
+        <di:waypoint x="2130" y="477"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4854" y="547" width="95" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Value_Realized_di" bpmnElement="Flow_Value_Realized">
+        <di:waypoint x="4875" y="452"/>
+        <di:waypoint x="4960" y="452"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4921" y="436" width="95" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_4_to_End_di" bpmnElement="Flow_1_4_to_End">
+        <di:waypoint x="5620" y="452"/>
+        <di:waypoint x="5690" y="452"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_1_1_di" bpmnElement="Flow_1_1_1">
+        <di:waypoint x="584" y="497"/>
+        <di:waypoint x="612" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_1_2_di" bpmnElement="Flow_1_1_2">
+        <di:waypoint x="762" y="497"/>
+        <di:waypoint x="786" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_1_3_di" bpmnElement="Flow_1_1_3">
+        <di:waypoint x="936" y="497"/>
+        <di:waypoint x="960" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_1_4_di" bpmnElement="Flow_1_1_4">
+        <di:waypoint x="1110" y="497"/>
+        <di:waypoint x="1134" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_1_1_di" bpmnElement="DIA_1_1_1">
+        <di:waypoint x="613" y="425"/>
+        <di:waypoint x="613" y="441"/>
+        <di:waypoint x="637" y="441"/>
+        <di:waypoint x="637" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_1_2_di" bpmnElement="DIA_1_1_2">
+        <di:waypoint x="805" y="425"/>
+        <di:waypoint x="805" y="441"/>
+        <di:waypoint x="685" y="441"/>
+        <di:waypoint x="685" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_1_3_di" bpmnElement="DIA_1_1_3">
+        <di:waypoint x="997" y="425"/>
+        <di:waypoint x="997" y="441"/>
+        <di:waypoint x="733" y="441"/>
+        <di:waypoint x="733" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1_1_di" bpmnElement="Association_1_1">
+        <di:waypoint x="612" y="476"/>
+        <di:waypoint x="572" y="476"/>
+        <di:waypoint x="572" y="363"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_1_1_1_di" bpmnElement="DOA_1_1_1">
+        <di:waypoint x="998" y="534"/>
+        <di:waypoint x="998" y="549"/>
+        <di:waypoint x="688" y="549"/>
+        <di:waypoint x="688" y="561"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_1_1_2_di" bpmnElement="DOA_1_1_2">
+        <di:waypoint x="1056" y="534"/>
+        <di:waypoint x="1056" y="549"/>
+        <di:waypoint x="923" y="549"/>
+        <di:waypoint x="923" y="561"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_2_1_di" bpmnElement="Flow_1_2_1">
+        <di:waypoint x="1424" y="497"/>
+        <di:waypoint x="1452" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_2_2_di" bpmnElement="Flow_1_2_2">
+        <di:waypoint x="1602" y="497"/>
+        <di:waypoint x="1626" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_2_3_di" bpmnElement="Flow_1_2_3">
+        <di:waypoint x="1776" y="497"/>
+        <di:waypoint x="1800" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_2_4_di" bpmnElement="Flow_1_2_4">
+        <di:waypoint x="1950" y="497"/>
+        <di:waypoint x="1974" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_2_1_di" bpmnElement="DIA_1_2_1">
+        <di:waypoint x="1453" y="425"/>
+        <di:waypoint x="1453" y="441"/>
+        <di:waypoint x="1477" y="441"/>
+        <di:waypoint x="1477" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_2_2_di" bpmnElement="DIA_1_2_2">
+        <di:waypoint x="1645" y="425"/>
+        <di:waypoint x="1645" y="441"/>
+        <di:waypoint x="1525" y="441"/>
+        <di:waypoint x="1525" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_2_3_di" bpmnElement="DIA_1_2_3">
+        <di:waypoint x="1837" y="425"/>
+        <di:waypoint x="1837" y="441"/>
+        <di:waypoint x="1573" y="441"/>
+        <di:waypoint x="1573" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1_2_di" bpmnElement="Association_1_2">
+        <di:waypoint x="1452" y="476"/>
+        <di:waypoint x="1412" y="476"/>
+        <di:waypoint x="1412" y="363"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_1_2_1_di" bpmnElement="DOA_1_2_1">
+        <di:waypoint x="1838" y="534"/>
+        <di:waypoint x="1838" y="549"/>
+        <di:waypoint x="1528" y="549"/>
+        <di:waypoint x="1528" y="561"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_1_2_2_di" bpmnElement="DOA_1_2_2">
+        <di:waypoint x="1896" y="534"/>
+        <di:waypoint x="1896" y="549"/>
+        <di:waypoint x="1763" y="549"/>
+        <di:waypoint x="1763" y="561"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_1_1_di" bpmnElement="Flow_2_1_1">
+        <di:waypoint x="2514" y="909"/>
+        <di:waypoint x="2542" y="909"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_1_2_di" bpmnElement="Flow_2_1_2">
+        <di:waypoint x="2692" y="909"/>
+        <di:waypoint x="2716" y="909"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_1_3_di" bpmnElement="Flow_2_1_3">
+        <di:waypoint x="2866" y="909"/>
+        <di:waypoint x="2890" y="909"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_1_4_di" bpmnElement="Flow_2_1_4">
+        <di:waypoint x="3040" y="909"/>
+        <di:waypoint x="3064" y="909"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_1_1_di" bpmnElement="DIA_2_1_1">
+        <di:waypoint x="2543" y="837"/>
+        <di:waypoint x="2543" y="853"/>
+        <di:waypoint x="2567" y="853"/>
+        <di:waypoint x="2567" y="872"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_1_2_di" bpmnElement="DIA_2_1_2">
+        <di:waypoint x="2735" y="837"/>
+        <di:waypoint x="2735" y="853"/>
+        <di:waypoint x="2615" y="853"/>
+        <di:waypoint x="2615" y="872"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_1_3_di" bpmnElement="DIA_2_1_3">
+        <di:waypoint x="2927" y="837"/>
+        <di:waypoint x="2927" y="853"/>
+        <di:waypoint x="2663" y="853"/>
+        <di:waypoint x="2663" y="872"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_2_1_di" bpmnElement="Association_2_1">
+        <di:waypoint x="2542" y="888"/>
+        <di:waypoint x="2502" y="888"/>
+        <di:waypoint x="2502" y="775"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_1_1_di" bpmnElement="DOA_2_1_1">
+        <di:waypoint x="2928" y="946"/>
+        <di:waypoint x="2928" y="961"/>
+        <di:waypoint x="2618" y="961"/>
+        <di:waypoint x="2618" y="973"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_1_2_di" bpmnElement="DOA_2_1_2">
+        <di:waypoint x="2986" y="946"/>
+        <di:waypoint x="2986" y="961"/>
+        <di:waypoint x="2853" y="961"/>
+        <di:waypoint x="2853" y="973"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_2_1_di" bpmnElement="Flow_2_2_1">
+        <di:waypoint x="2514" y="1309"/>
+        <di:waypoint x="2542" y="1309"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_2_2_di" bpmnElement="Flow_2_2_2">
+        <di:waypoint x="2692" y="1309"/>
+        <di:waypoint x="2716" y="1309"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_2_3_di" bpmnElement="Flow_2_2_3">
+        <di:waypoint x="2866" y="1309"/>
+        <di:waypoint x="2890" y="1309"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_2_4_di" bpmnElement="Flow_2_2_4">
+        <di:waypoint x="3040" y="1309"/>
+        <di:waypoint x="3064" y="1309"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_2_1_di" bpmnElement="DIA_2_2_1">
+        <di:waypoint x="2543" y="1237"/>
+        <di:waypoint x="2543" y="1253"/>
+        <di:waypoint x="2567" y="1253"/>
+        <di:waypoint x="2567" y="1272"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_2_2_di" bpmnElement="DIA_2_2_2">
+        <di:waypoint x="2735" y="1237"/>
+        <di:waypoint x="2735" y="1253"/>
+        <di:waypoint x="2615" y="1253"/>
+        <di:waypoint x="2615" y="1272"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_2_3_di" bpmnElement="DIA_2_2_3">
+        <di:waypoint x="2927" y="1237"/>
+        <di:waypoint x="2927" y="1253"/>
+        <di:waypoint x="2663" y="1253"/>
+        <di:waypoint x="2663" y="1272"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_2_2_di" bpmnElement="Association_2_2">
+        <di:waypoint x="2542" y="1288"/>
+        <di:waypoint x="2502" y="1288"/>
+        <di:waypoint x="2502" y="1175"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_2_1_di" bpmnElement="DOA_2_2_1">
+        <di:waypoint x="2928" y="1346"/>
+        <di:waypoint x="2928" y="1361"/>
+        <di:waypoint x="2618" y="1361"/>
+        <di:waypoint x="2618" y="1373"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_2_2_di" bpmnElement="DOA_2_2_2">
+        <di:waypoint x="2986" y="1346"/>
+        <di:waypoint x="2986" y="1361"/>
+        <di:waypoint x="2853" y="1361"/>
+        <di:waypoint x="2853" y="1373"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_3_1_di" bpmnElement="Flow_2_3_1">
+        <di:waypoint x="2514" y="1709"/>
+        <di:waypoint x="2542" y="1709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_3_2_di" bpmnElement="Flow_2_3_2">
+        <di:waypoint x="2692" y="1709"/>
+        <di:waypoint x="2716" y="1709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_3_3_di" bpmnElement="Flow_2_3_3">
+        <di:waypoint x="2866" y="1709"/>
+        <di:waypoint x="2890" y="1709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_3_4_di" bpmnElement="Flow_2_3_4">
+        <di:waypoint x="3040" y="1709"/>
+        <di:waypoint x="3064" y="1709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_3_1_di" bpmnElement="DIA_2_3_1">
+        <di:waypoint x="2543" y="1637"/>
+        <di:waypoint x="2543" y="1653"/>
+        <di:waypoint x="2567" y="1653"/>
+        <di:waypoint x="2567" y="1672"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_3_2_di" bpmnElement="DIA_2_3_2">
+        <di:waypoint x="2735" y="1637"/>
+        <di:waypoint x="2735" y="1653"/>
+        <di:waypoint x="2615" y="1653"/>
+        <di:waypoint x="2615" y="1672"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_3_3_di" bpmnElement="DIA_2_3_3">
+        <di:waypoint x="2927" y="1637"/>
+        <di:waypoint x="2927" y="1653"/>
+        <di:waypoint x="2663" y="1653"/>
+        <di:waypoint x="2663" y="1672"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_2_3_di" bpmnElement="Association_2_3">
+        <di:waypoint x="2542" y="1688"/>
+        <di:waypoint x="2502" y="1688"/>
+        <di:waypoint x="2502" y="1575"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_3_1_di" bpmnElement="DOA_2_3_1">
+        <di:waypoint x="2928" y="1746"/>
+        <di:waypoint x="2928" y="1761"/>
+        <di:waypoint x="2618" y="1761"/>
+        <di:waypoint x="2618" y="1773"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_3_2_di" bpmnElement="DOA_2_3_2">
+        <di:waypoint x="2986" y="1746"/>
+        <di:waypoint x="2986" y="1761"/>
+        <di:waypoint x="2853" y="1761"/>
+        <di:waypoint x="2853" y="1773"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_4_1_di" bpmnElement="Flow_2_4_1">
+        <di:waypoint x="2514" y="2109"/>
+        <di:waypoint x="2542" y="2109"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_4_2_di" bpmnElement="Flow_2_4_2">
+        <di:waypoint x="2692" y="2109"/>
+        <di:waypoint x="2716" y="2109"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_4_3_di" bpmnElement="Flow_2_4_3">
+        <di:waypoint x="2866" y="2109"/>
+        <di:waypoint x="2890" y="2109"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_4_4_di" bpmnElement="Flow_2_4_4">
+        <di:waypoint x="3040" y="2109"/>
+        <di:waypoint x="3064" y="2109"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_4_1_di" bpmnElement="DIA_2_4_1">
+        <di:waypoint x="2543" y="2037"/>
+        <di:waypoint x="2543" y="2053"/>
+        <di:waypoint x="2567" y="2053"/>
+        <di:waypoint x="2567" y="2072"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_4_2_di" bpmnElement="DIA_2_4_2">
+        <di:waypoint x="2735" y="2037"/>
+        <di:waypoint x="2735" y="2053"/>
+        <di:waypoint x="2615" y="2053"/>
+        <di:waypoint x="2615" y="2072"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_4_3_di" bpmnElement="DIA_2_4_3">
+        <di:waypoint x="2927" y="2037"/>
+        <di:waypoint x="2927" y="2053"/>
+        <di:waypoint x="2663" y="2053"/>
+        <di:waypoint x="2663" y="2072"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_2_4_di" bpmnElement="Association_2_4">
+        <di:waypoint x="2542" y="2088"/>
+        <di:waypoint x="2502" y="2088"/>
+        <di:waypoint x="2502" y="1975"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_4_1_di" bpmnElement="DOA_2_4_1">
+        <di:waypoint x="2928" y="2146"/>
+        <di:waypoint x="2928" y="2161"/>
+        <di:waypoint x="2618" y="2161"/>
+        <di:waypoint x="2618" y="2173"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_4_2_di" bpmnElement="DOA_2_4_2">
+        <di:waypoint x="2986" y="2146"/>
+        <di:waypoint x="2986" y="2161"/>
+        <di:waypoint x="2853" y="2161"/>
+        <di:waypoint x="2853" y="2173"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_5_1_di" bpmnElement="Flow_2_5_1">
+        <di:waypoint x="3274" y="2509"/>
+        <di:waypoint x="3302" y="2509"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_5_2_di" bpmnElement="Flow_2_5_2">
+        <di:waypoint x="3452" y="2509"/>
+        <di:waypoint x="3476" y="2509"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_5_3_di" bpmnElement="Flow_2_5_3">
+        <di:waypoint x="3626" y="2509"/>
+        <di:waypoint x="3650" y="2509"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_5_4_di" bpmnElement="Flow_2_5_4">
+        <di:waypoint x="3800" y="2509"/>
+        <di:waypoint x="3824" y="2509"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_5_1_di" bpmnElement="DIA_2_5_1">
+        <di:waypoint x="3303" y="2437"/>
+        <di:waypoint x="3303" y="2453"/>
+        <di:waypoint x="3327" y="2453"/>
+        <di:waypoint x="3327" y="2472"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_5_2_di" bpmnElement="DIA_2_5_2">
+        <di:waypoint x="3495" y="2437"/>
+        <di:waypoint x="3495" y="2453"/>
+        <di:waypoint x="3375" y="2453"/>
+        <di:waypoint x="3375" y="2472"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_5_3_di" bpmnElement="DIA_2_5_3">
+        <di:waypoint x="3687" y="2437"/>
+        <di:waypoint x="3687" y="2453"/>
+        <di:waypoint x="3423" y="2453"/>
+        <di:waypoint x="3423" y="2472"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_2_5_di" bpmnElement="Association_2_5">
+        <di:waypoint x="3302" y="2488"/>
+        <di:waypoint x="3262" y="2488"/>
+        <di:waypoint x="3262" y="2375"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_5_1_di" bpmnElement="DOA_2_5_1">
+        <di:waypoint x="3688" y="2546"/>
+        <di:waypoint x="3688" y="2561"/>
+        <di:waypoint x="3378" y="2561"/>
+        <di:waypoint x="3378" y="2573"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_5_2_di" bpmnElement="DOA_2_5_2">
+        <di:waypoint x="3746" y="2546"/>
+        <di:waypoint x="3746" y="2561"/>
+        <di:waypoint x="3613" y="2561"/>
+        <di:waypoint x="3613" y="2573"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_6_1_di" bpmnElement="Flow_2_6_1">
+        <di:waypoint x="3274" y="2909"/>
+        <di:waypoint x="3302" y="2909"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_6_2_di" bpmnElement="Flow_2_6_2">
+        <di:waypoint x="3452" y="2909"/>
+        <di:waypoint x="3476" y="2909"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_6_3_di" bpmnElement="Flow_2_6_3">
+        <di:waypoint x="3626" y="2909"/>
+        <di:waypoint x="3650" y="2909"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_6_4_di" bpmnElement="Flow_2_6_4">
+        <di:waypoint x="3800" y="2909"/>
+        <di:waypoint x="3824" y="2909"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_6_1_di" bpmnElement="DIA_2_6_1">
+        <di:waypoint x="3303" y="2837"/>
+        <di:waypoint x="3303" y="2853"/>
+        <di:waypoint x="3327" y="2853"/>
+        <di:waypoint x="3327" y="2872"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_6_2_di" bpmnElement="DIA_2_6_2">
+        <di:waypoint x="3495" y="2837"/>
+        <di:waypoint x="3495" y="2853"/>
+        <di:waypoint x="3375" y="2853"/>
+        <di:waypoint x="3375" y="2872"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_6_3_di" bpmnElement="DIA_2_6_3">
+        <di:waypoint x="3687" y="2837"/>
+        <di:waypoint x="3687" y="2853"/>
+        <di:waypoint x="3423" y="2853"/>
+        <di:waypoint x="3423" y="2872"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_2_6_di" bpmnElement="Association_2_6">
+        <di:waypoint x="3302" y="2888"/>
+        <di:waypoint x="3262" y="2888"/>
+        <di:waypoint x="3262" y="2775"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_6_1_di" bpmnElement="DOA_2_6_1">
+        <di:waypoint x="3688" y="2946"/>
+        <di:waypoint x="3688" y="2961"/>
+        <di:waypoint x="3378" y="2961"/>
+        <di:waypoint x="3378" y="2973"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_6_2_di" bpmnElement="DOA_2_6_2">
+        <di:waypoint x="3746" y="2946"/>
+        <di:waypoint x="3746" y="2961"/>
+        <di:waypoint x="3613" y="2961"/>
+        <di:waypoint x="3613" y="2973"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_7_1_di" bpmnElement="Flow_2_7_1">
+        <di:waypoint x="3274" y="3309"/>
+        <di:waypoint x="3302" y="3309"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_7_2_di" bpmnElement="Flow_2_7_2">
+        <di:waypoint x="3452" y="3309"/>
+        <di:waypoint x="3476" y="3309"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_7_3_di" bpmnElement="Flow_2_7_3">
+        <di:waypoint x="3626" y="3309"/>
+        <di:waypoint x="3650" y="3309"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_7_4_di" bpmnElement="Flow_2_7_4">
+        <di:waypoint x="3800" y="3309"/>
+        <di:waypoint x="3824" y="3309"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_7_1_di" bpmnElement="DIA_2_7_1">
+        <di:waypoint x="3303" y="3237"/>
+        <di:waypoint x="3303" y="3253"/>
+        <di:waypoint x="3327" y="3253"/>
+        <di:waypoint x="3327" y="3272"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_7_2_di" bpmnElement="DIA_2_7_2">
+        <di:waypoint x="3495" y="3237"/>
+        <di:waypoint x="3495" y="3253"/>
+        <di:waypoint x="3375" y="3253"/>
+        <di:waypoint x="3375" y="3272"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_7_3_di" bpmnElement="DIA_2_7_3">
+        <di:waypoint x="3687" y="3237"/>
+        <di:waypoint x="3687" y="3253"/>
+        <di:waypoint x="3423" y="3253"/>
+        <di:waypoint x="3423" y="3272"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_2_7_di" bpmnElement="Association_2_7">
+        <di:waypoint x="3302" y="3288"/>
+        <di:waypoint x="3262" y="3288"/>
+        <di:waypoint x="3262" y="3175"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_7_1_di" bpmnElement="DOA_2_7_1">
+        <di:waypoint x="3688" y="3346"/>
+        <di:waypoint x="3688" y="3361"/>
+        <di:waypoint x="3378" y="3361"/>
+        <di:waypoint x="3378" y="3373"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_7_2_di" bpmnElement="DOA_2_7_2">
+        <di:waypoint x="3746" y="3346"/>
+        <di:waypoint x="3746" y="3361"/>
+        <di:waypoint x="3613" y="3361"/>
+        <di:waypoint x="3613" y="3373"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_8_1_di" bpmnElement="Flow_2_8_1">
+        <di:waypoint x="3274" y="3709"/>
+        <di:waypoint x="3302" y="3709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_8_2_di" bpmnElement="Flow_2_8_2">
+        <di:waypoint x="3452" y="3709"/>
+        <di:waypoint x="3476" y="3709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_8_3_di" bpmnElement="Flow_2_8_3">
+        <di:waypoint x="3626" y="3709"/>
+        <di:waypoint x="3650" y="3709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_8_4_di" bpmnElement="Flow_2_8_4">
+        <di:waypoint x="3800" y="3709"/>
+        <di:waypoint x="3824" y="3709"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_8_1_di" bpmnElement="DIA_2_8_1">
+        <di:waypoint x="3303" y="3637"/>
+        <di:waypoint x="3303" y="3653"/>
+        <di:waypoint x="3327" y="3653"/>
+        <di:waypoint x="3327" y="3672"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_8_2_di" bpmnElement="DIA_2_8_2">
+        <di:waypoint x="3495" y="3637"/>
+        <di:waypoint x="3495" y="3653"/>
+        <di:waypoint x="3375" y="3653"/>
+        <di:waypoint x="3375" y="3672"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_2_8_3_di" bpmnElement="DIA_2_8_3">
+        <di:waypoint x="3687" y="3637"/>
+        <di:waypoint x="3687" y="3653"/>
+        <di:waypoint x="3423" y="3653"/>
+        <di:waypoint x="3423" y="3672"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_2_8_di" bpmnElement="Association_2_8">
+        <di:waypoint x="3302" y="3688"/>
+        <di:waypoint x="3262" y="3688"/>
+        <di:waypoint x="3262" y="3575"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_8_1_di" bpmnElement="DOA_2_8_1">
+        <di:waypoint x="3688" y="3746"/>
+        <di:waypoint x="3688" y="3761"/>
+        <di:waypoint x="3378" y="3761"/>
+        <di:waypoint x="3378" y="3773"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_2_8_2_di" bpmnElement="DOA_2_8_2">
+        <di:waypoint x="3746" y="3746"/>
+        <di:waypoint x="3746" y="3761"/>
+        <di:waypoint x="3613" y="3761"/>
+        <di:waypoint x="3613" y="3773"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_3_1_di" bpmnElement="Flow_1_3_1">
+        <di:waypoint x="4154" y="497"/>
+        <di:waypoint x="4182" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_3_2_di" bpmnElement="Flow_1_3_2">
+        <di:waypoint x="4332" y="497"/>
+        <di:waypoint x="4356" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_3_3_di" bpmnElement="Flow_1_3_3">
+        <di:waypoint x="4506" y="497"/>
+        <di:waypoint x="4530" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_3_4_di" bpmnElement="Flow_1_3_4">
+        <di:waypoint x="4680" y="497"/>
+        <di:waypoint x="4704" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_3_1_di" bpmnElement="DIA_1_3_1">
+        <di:waypoint x="4183" y="425"/>
+        <di:waypoint x="4183" y="441"/>
+        <di:waypoint x="4207" y="441"/>
+        <di:waypoint x="4207" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_3_2_di" bpmnElement="DIA_1_3_2">
+        <di:waypoint x="4375" y="425"/>
+        <di:waypoint x="4375" y="441"/>
+        <di:waypoint x="4255" y="441"/>
+        <di:waypoint x="4255" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_3_3_di" bpmnElement="DIA_1_3_3">
+        <di:waypoint x="4567" y="425"/>
+        <di:waypoint x="4567" y="441"/>
+        <di:waypoint x="4303" y="441"/>
+        <di:waypoint x="4303" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1_3_di" bpmnElement="Association_1_3">
+        <di:waypoint x="4182" y="476"/>
+        <di:waypoint x="4142" y="476"/>
+        <di:waypoint x="4142" y="363"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_1_3_1_di" bpmnElement="DOA_1_3_1">
+        <di:waypoint x="4568" y="534"/>
+        <di:waypoint x="4568" y="549"/>
+        <di:waypoint x="4258" y="549"/>
+        <di:waypoint x="4258" y="561"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_1_3_2_di" bpmnElement="DOA_1_3_2">
+        <di:waypoint x="4626" y="534"/>
+        <di:waypoint x="4626" y="549"/>
+        <di:waypoint x="4493" y="549"/>
+        <di:waypoint x="4493" y="561"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_4_1_di" bpmnElement="Flow_1_4_1">
+        <di:waypoint x="5014" y="497"/>
+        <di:waypoint x="5042" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_4_2_di" bpmnElement="Flow_1_4_2">
+        <di:waypoint x="5192" y="497"/>
+        <di:waypoint x="5216" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_4_3_di" bpmnElement="Flow_1_4_3">
+        <di:waypoint x="5366" y="497"/>
+        <di:waypoint x="5390" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_4_4_di" bpmnElement="Flow_1_4_4">
+        <di:waypoint x="5540" y="497"/>
+        <di:waypoint x="5564" y="497"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_4_1_di" bpmnElement="DIA_1_4_1">
+        <di:waypoint x="5043" y="425"/>
+        <di:waypoint x="5043" y="441"/>
+        <di:waypoint x="5067" y="441"/>
+        <di:waypoint x="5067" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_4_2_di" bpmnElement="DIA_1_4_2">
+        <di:waypoint x="5235" y="425"/>
+        <di:waypoint x="5235" y="441"/>
+        <di:waypoint x="5115" y="441"/>
+        <di:waypoint x="5115" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_4_3_di" bpmnElement="DIA_1_4_3">
+        <di:waypoint x="5427" y="425"/>
+        <di:waypoint x="5427" y="441"/>
+        <di:waypoint x="5163" y="441"/>
+        <di:waypoint x="5163" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1_4_di" bpmnElement="Association_1_4">
+        <di:waypoint x="5042" y="476"/>
+        <di:waypoint x="5002" y="476"/>
+        <di:waypoint x="5002" y="363"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_1_4_1_di" bpmnElement="DOA_1_4_1">
+        <di:waypoint x="5428" y="534"/>
+        <di:waypoint x="5428" y="549"/>
+        <di:waypoint x="5118" y="549"/>
+        <di:waypoint x="5118" y="561"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_1_4_2_di" bpmnElement="DOA_1_4_2">
+        <di:waypoint x="5486" y="534"/>
+        <di:waypoint x="5486" y="549"/>
+        <di:waypoint x="5353" y="549"/>
+        <di:waypoint x="5353" y="561"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
