@@ -1,0 +1,1644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_PMBOK4_Fig3" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.48.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.6.0">
+  <bpmn:process id="Process_PMBOK_Overall" name="PMBOK 4th Ed Overall Model (Kruzel &#38; Werewka Fig. 3)" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_1" />
+    <bpmn:endEvent id="EndEvent_1" />
+    <bpmn:inclusiveGateway id="GW_Init" />
+    <bpmn:inclusiveGateway id="GW_Plan" />
+    <bpmn:inclusiveGateway id="GW_Plan_Scope" />
+    <bpmn:inclusiveGateway id="GW_Plan_Time" />
+    <bpmn:inclusiveGateway id="GW_Plan_Cost" />
+    <bpmn:inclusiveGateway id="GW_Plan_Risk" />
+    <bpmn:inclusiveGateway id="GW_Central" />
+    <bpmn:inclusiveGateway id="GW_Exec" />
+    <bpmn:inclusiveGateway id="GW_Exec_HR" />
+    <bpmn:inclusiveGateway id="GW_Exec_Comm" />
+    <bpmn:inclusiveGateway id="GW_MC" />
+    <bpmn:inclusiveGateway id="GW_MC_Scope" />
+    <bpmn:inclusiveGateway id="GW_Close" />
+    <bpmn:subProcess id="SP_4_1" name="4.1. Develop Project Charter" />
+    <bpmn:subProcess id="SP_10_1" name="10.1. Identify Stakeholders" />
+    <bpmn:subProcess id="SP_4_2" name="4.2. Develop Project Management Plan" />
+    <bpmn:subProcess id="SP_5_1" name="5.1. Collect Requirements" />
+    <bpmn:subProcess id="SP_5_2" name="5.2. Define Scope" />
+    <bpmn:subProcess id="SP_5_3" name="5.3. Create WBS" />
+    <bpmn:subProcess id="SP_6_1" name="6.1. Define Activities" />
+    <bpmn:subProcess id="SP_6_2" name="6.2. Sequence Activities" />
+    <bpmn:subProcess id="SP_6_3" name="6.3. Estimate Activity Resources" />
+    <bpmn:subProcess id="SP_6_4" name="6.4. Estimate Activity Durations">
+      <bpmn:startEvent id="StartEvent_6_4" name="Start Duration Estimation" />
+      <bpmn:dataObjectReference id="DataObject_ActivityList" name="ACTIVITY LIST" dataObjectRef="DO_ActivityList" />
+      <bpmn:dataObject id="DO_ActivityList" />
+      <bpmn:dataObjectReference id="DataObject_ResourceRequirements" name="RESOURCE REQUIREMENTS" dataObjectRef="DO_ResourceRequirements" />
+      <bpmn:dataObject id="DO_ResourceRequirements" />
+      <bpmn:dataObjectReference id="DataObject_RiskRegister" name="RISK REGISTER" dataObjectRef="DO_RiskRegister" />
+      <bpmn:dataObject id="DO_RiskRegister" />
+      <bpmn:inclusiveGateway id="Gateway_SelectTechniques" name="Select Estimating Technique(s)" />
+      <bpmn:task id="Task_ExpertJudgment" name="Apply Expert Judgment">
+        <bpmn:dataInputAssociation id="Assoc_ActList_Expert">
+          <bpmn:sourceRef>DataObject_ActivityList</bpmn:sourceRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:task>
+      <bpmn:task id="Task_AnalogousEstimating" name="Perform Analogous Estimating">
+        <bpmn:dataInputAssociation id="Assoc_ActList_Analogous">
+          <bpmn:sourceRef>DataObject_ActivityList</bpmn:sourceRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:task>
+      <bpmn:task id="Task_ParametricEstimating" name="Calculate Parametric Estimating">
+        <bpmn:dataInputAssociation id="Assoc_ResReq_Parametric">
+          <bpmn:sourceRef>DataObject_ResourceRequirements</bpmn:sourceRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:task>
+      <bpmn:task id="Task_ThreePointEstimating" name="Perform Three-Point Estimating">
+        <bpmn:dataInputAssociation id="Assoc_Risk_ThreePoint">
+          <bpmn:sourceRef>DataObject_RiskRegister</bpmn:sourceRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:task>
+      <bpmn:task id="Task_BottomUpEstimating" name="Conduct Bottom-Up Estimating">
+        <bpmn:dataInputAssociation id="Assoc_ResReq_BottomUp">
+          <bpmn:sourceRef>DataObject_ResourceRequirements</bpmn:sourceRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:task>
+      <bpmn:task id="Task_ReserveAnalysis" name="Perform Reserve &#38; Alternatives Analysis">
+        <bpmn:dataInputAssociation id="Assoc_Risk_Reserve">
+          <bpmn:sourceRef>DataObject_RiskRegister</bpmn:sourceRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:task>
+      <bpmn:inclusiveGateway id="Gateway_MergeTechniques" name="Merge Duration Estimates" />
+      <bpmn:exclusiveGateway id="Gateway_CheckEstimates" name="Estimates Valid &#38; Sufficient?" />
+      <bpmn:task id="Task_FinalizeOutputs" name="Compile Duration Estimates &#38; Basis">
+        <bpmn:dataOutputAssociation id="Assoc_Out_Duration">
+          <bpmn:targetRef>DataObject_DurationEstimates</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="Assoc_Out_Basis">
+          <bpmn:targetRef>DataObject_BasisOfEstimates</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:task>
+      <bpmn:dataObjectReference id="DataObject_DurationEstimates" name="ACTIVITY DURATION ESTIMATES" dataObjectRef="DO_DurationEstimates" />
+      <bpmn:dataObject id="DO_DurationEstimates" />
+      <bpmn:dataObjectReference id="DataObject_BasisOfEstimates" name="BASIS OF ESTIMATES" dataObjectRef="DO_BasisOfEstimates" />
+      <bpmn:dataObject id="DO_BasisOfEstimates" />
+      <bpmn:endEvent id="EndEvent_6_4" name="End Duration Estimation" />
+      <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_6_4" targetRef="Gateway_SelectTechniques" />
+      <bpmn:sequenceFlow id="Flow_Tech1" sourceRef="Gateway_SelectTechniques" targetRef="Task_ExpertJudgment" />
+      <bpmn:sequenceFlow id="Flow_Tech2" sourceRef="Gateway_SelectTechniques" targetRef="Task_AnalogousEstimating" />
+      <bpmn:sequenceFlow id="Flow_Tech3" sourceRef="Gateway_SelectTechniques" targetRef="Task_ParametricEstimating" />
+      <bpmn:sequenceFlow id="Flow_Tech4" sourceRef="Gateway_SelectTechniques" targetRef="Task_ThreePointEstimating" />
+      <bpmn:sequenceFlow id="Flow_Tech5" sourceRef="Gateway_SelectTechniques" targetRef="Task_BottomUpEstimating" />
+      <bpmn:sequenceFlow id="Flow_Tech6" sourceRef="Gateway_SelectTechniques" targetRef="Task_ReserveAnalysis" />
+      <bpmn:sequenceFlow id="Flow_Merge1" sourceRef="Task_ExpertJudgment" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge2" sourceRef="Task_AnalogousEstimating" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge3" sourceRef="Task_ParametricEstimating" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge4" sourceRef="Task_ThreePointEstimating" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge5" sourceRef="Task_BottomUpEstimating" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge6" sourceRef="Task_ReserveAnalysis" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_MergeTechniques" targetRef="Gateway_CheckEstimates" />
+      <bpmn:sequenceFlow id="Flow_Feedback" name="No (Re-evaluate)" sourceRef="Gateway_CheckEstimates" targetRef="Gateway_SelectTechniques" />
+      <bpmn:sequenceFlow id="Flow_Approved" name="Yes" sourceRef="Gateway_CheckEstimates" targetRef="Task_FinalizeOutputs" />
+      <bpmn:sequenceFlow id="Flow_End" sourceRef="Task_FinalizeOutputs" targetRef="EndEvent_6_4" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SP_6_5" name="6.5. Develop Schedule" />
+    <bpmn:subProcess id="SP_7_1" name="7.1. Estimate Costs" />
+    <bpmn:subProcess id="SP_7_2" name="7.2. Determine Budget" />
+    <bpmn:subProcess id="SP_8_1" name="8.1. Plan Quality" />
+    <bpmn:subProcess id="SP_9_1" name="9.1. Develop Human Resource Plan" />
+    <bpmn:subProcess id="SP_10_2" name="10.2. Plan Communications" />
+    <bpmn:subProcess id="SP_11_1" name="11.1. Plan Risk Management" />
+    <bpmn:subProcess id="SP_11_2" name="11.2. Identify Risks" />
+    <bpmn:subProcess id="SP_11_3" name="11.3. Perform Qualitative Risk Analysis" />
+    <bpmn:subProcess id="SP_11_4" name="11.4. Perform Quantitative Risk Analysis" />
+    <bpmn:subProcess id="SP_11_5" name="11.5. Plan Risk Responses" />
+    <bpmn:subProcess id="SP_12_1" name="12.1. Plan Procurements" />
+    <bpmn:subProcess id="SP_4_3" name="4.3. Direct and Manage Project Execution" />
+    <bpmn:subProcess id="SP_8_2" name="8.2. Perform Quality Assurance" />
+    <bpmn:subProcess id="SP_9_2" name="9.2. Acquire Project Team" />
+    <bpmn:subProcess id="SP_9_3" name="9.3. Develop Project Team" />
+    <bpmn:subProcess id="SP_9_4" name="9.4. Manage Project Team" />
+    <bpmn:subProcess id="SP_10_3" name="10.3. Distribute Information" />
+    <bpmn:subProcess id="SP_10_4" name="10.4. Manage Stakeholder Expectations" />
+    <bpmn:subProcess id="SP_12_2" name="12.2. Conduct Procurements" />
+    <bpmn:subProcess id="SP_4_4" name="4.4. Monitor and Control Project Work" />
+    <bpmn:subProcess id="SP_4_5" name="4.5. Perform Integrated Change Control">
+      <bpmn:laneSet id="LaneSet_4_5">
+        <bpmn:lane id="Lane_CCB" name="Change Control Board (CCB)">
+          <bpmn:flowNodeRef>Task_EvaluateChangeRequest</bpmn:flowNodeRef>
+          <bpmn:flowNodeRef>Gateway_CCBDecision</bpmn:flowNodeRef>
+        </bpmn:lane>
+        <bpmn:lane id="Lane_PM" name="Project Manager (PM)">
+          <bpmn:flowNodeRef>StartEvent_4_5</bpmn:flowNodeRef>
+          <bpmn:flowNodeRef>Task_SubmitChangeRequest</bpmn:flowNodeRef>
+          <bpmn:flowNodeRef>Task_UpdateChangeStatus</bpmn:flowNodeRef>
+          <bpmn:flowNodeRef>Task_UpdatePlanAndDocs</bpmn:flowNodeRef>
+          <bpmn:flowNodeRef>EndEvent_4_5</bpmn:flowNodeRef>
+        </bpmn:lane>
+      </bpmn:laneSet>
+      <bpmn:startEvent id="StartEvent_4_5" name="Change Request Initiated" />
+      <bpmn:dataObjectReference id="DataObject_ChangeRequests" name="CHANGE REQUESTS" dataObjectRef="DO_ChangeRequests" />
+      <bpmn:dataObject id="DO_ChangeRequests" />
+      <bpmn:task id="Task_SubmitChangeRequest" name="Consolidate &#38; Transmit Change Request">
+        <bpmn:dataInputAssociation id="Assoc_In_ChangeRequests">
+          <bpmn:sourceRef>DataObject_ChangeRequests</bpmn:sourceRef>
+        </bpmn:dataInputAssociation>
+      </bpmn:task>
+      <bpmn:task id="Task_EvaluateChangeRequest" name="Evaluate Change Impact, Cost &#38; Feasibility" />
+      <bpmn:exclusiveGateway id="Gateway_CCBDecision" name="Decision (Approve / Reject / Defer)" />
+      <bpmn:task id="Task_UpdateChangeStatus" name="Record Decision in CHANGE REQUESTS STATUS UPDATES">
+        <bpmn:dataOutputAssociation id="Assoc_Out_StatusUpdates">
+          <bpmn:targetRef>DataObject_StatusUpdates</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:task>
+      <bpmn:task id="Task_UpdatePlanAndDocs" name="Update PROJECT MANAGEMENT PLAN &#38; Documents">
+        <bpmn:dataOutputAssociation id="Assoc_Out_PlanUpdates">
+          <bpmn:targetRef>DataObject_PlanUpdates</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+        <bpmn:dataOutputAssociation id="Assoc_Out_DocUpdates">
+          <bpmn:targetRef>DataObject_DocUpdates</bpmn:targetRef>
+        </bpmn:dataOutputAssociation>
+      </bpmn:task>
+      <bpmn:dataObjectReference id="DataObject_StatusUpdates" name="CHANGE REQUESTS STATUS UPDATES" dataObjectRef="DO_StatusUpdates" />
+      <bpmn:dataObject id="DO_StatusUpdates" />
+      <bpmn:dataObjectReference id="DataObject_PlanUpdates" name="PROJECT MANAGEMENT PLAN UPDATES" dataObjectRef="DO_PlanUpdates" />
+      <bpmn:dataObject id="DO_PlanUpdates" />
+      <bpmn:dataObjectReference id="DataObject_DocUpdates" name="PROJECT DOCUMENT UPDATES" dataObjectRef="DO_DocUpdates" />
+      <bpmn:dataObject id="DO_DocUpdates" />
+      <bpmn:endEvent id="EndEvent_4_5" name="Change Processing Complete" />
+      <bpmn:sequenceFlow id="Flow_4_5_1" sourceRef="StartEvent_4_5" targetRef="Task_SubmitChangeRequest" />
+      <bpmn:sequenceFlow id="Flow_4_5_2" sourceRef="Task_SubmitChangeRequest" targetRef="Task_EvaluateChangeRequest" />
+      <bpmn:sequenceFlow id="Flow_4_5_3" sourceRef="Task_EvaluateChangeRequest" targetRef="Gateway_CCBDecision" />
+      <bpmn:sequenceFlow id="Flow_4_5_4" name="Decision Communicated" sourceRef="Gateway_CCBDecision" targetRef="Task_UpdateChangeStatus" />
+      <bpmn:sequenceFlow id="Flow_4_5_5" sourceRef="Task_UpdateChangeStatus" targetRef="Task_UpdatePlanAndDocs" />
+      <bpmn:sequenceFlow id="Flow_4_5_6" sourceRef="Task_UpdatePlanAndDocs" targetRef="EndEvent_4_5" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SP_5_4" name="5.4. Verify Scope" />
+    <bpmn:subProcess id="SP_5_5" name="5.5. Control Scope" />
+    <bpmn:subProcess id="SP_6_6" name="6.6. Control Schedule" />
+    <bpmn:subProcess id="SP_7_3" name="7.3. Control Costs" />
+    <bpmn:subProcess id="SP_8_3" name="8.3. Perform Quality Control" />
+    <bpmn:subProcess id="SP_10_5" name="10.5. Report Performance" />
+    <bpmn:subProcess id="SP_11_6" name="11.6. Monitor and Control Risks" />
+    <bpmn:subProcess id="SP_12_3" name="12.3. Administer Procurements" />
+    <bpmn:subProcess id="SP_4_6" name="4.6. Close Project or Phase" />
+    <bpmn:subProcess id="SP_12_4" name="12.4. Close Procurements" />
+    <bpmn:sequenceFlow id="Flow_Start_4_1" sourceRef="StartEvent_1" targetRef="SP_4_1" />
+    <bpmn:sequenceFlow id="Flow_4_1_GWInit" sourceRef="SP_4_1" targetRef="GW_Init" />
+    <bpmn:sequenceFlow id="Flow_GWInit_4_1" sourceRef="GW_Init" targetRef="SP_4_1" />
+    <bpmn:sequenceFlow id="Flow_GWInit_10_1" sourceRef="GW_Init" targetRef="SP_10_1" />
+    <bpmn:sequenceFlow id="Flow_10_1_GWInit" sourceRef="SP_10_1" targetRef="GW_Init" />
+    <bpmn:sequenceFlow id="Flow_GWInit_4_2" sourceRef="GW_Init" targetRef="SP_4_2" />
+    <bpmn:sequenceFlow id="Flow_4_2_GWPlan" sourceRef="SP_4_2" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_4_2" sourceRef="GW_Plan" targetRef="SP_4_2" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_Scope" sourceRef="GW_Plan" targetRef="GW_Plan_Scope" />
+    <bpmn:sequenceFlow id="Flow_Scope_GWPlan" sourceRef="GW_Plan_Scope" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_Scope_5_1" sourceRef="GW_Plan_Scope" targetRef="SP_5_1" />
+    <bpmn:sequenceFlow id="Flow_5_1_Scope" sourceRef="SP_5_1" targetRef="GW_Plan_Scope" />
+    <bpmn:sequenceFlow id="Flow_Scope_5_2" sourceRef="GW_Plan_Scope" targetRef="SP_5_2" />
+    <bpmn:sequenceFlow id="Flow_5_2_Scope" sourceRef="SP_5_2" targetRef="GW_Plan_Scope" />
+    <bpmn:sequenceFlow id="Flow_Scope_5_3" sourceRef="GW_Plan_Scope" targetRef="SP_5_3" />
+    <bpmn:sequenceFlow id="Flow_5_3_Scope" sourceRef="SP_5_3" targetRef="GW_Plan_Scope" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_Time" sourceRef="GW_Plan" targetRef="GW_Plan_Time" />
+    <bpmn:sequenceFlow id="Flow_Time_GWPlan" sourceRef="GW_Plan_Time" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_Time_6_1" sourceRef="GW_Plan_Time" targetRef="SP_6_1" />
+    <bpmn:sequenceFlow id="Flow_6_1_Time" sourceRef="SP_6_1" targetRef="GW_Plan_Time" />
+    <bpmn:sequenceFlow id="Flow_Time_6_2" sourceRef="GW_Plan_Time" targetRef="SP_6_2" />
+    <bpmn:sequenceFlow id="Flow_6_2_Time" sourceRef="SP_6_2" targetRef="GW_Plan_Time" />
+    <bpmn:sequenceFlow id="Flow_Time_6_3" sourceRef="GW_Plan_Time" targetRef="SP_6_3" />
+    <bpmn:sequenceFlow id="Flow_6_3_Time" sourceRef="SP_6_3" targetRef="GW_Plan_Time" />
+    <bpmn:sequenceFlow id="Flow_Time_6_4" sourceRef="GW_Plan_Time" targetRef="SP_6_4" />
+    <bpmn:sequenceFlow id="Flow_6_4_Time" sourceRef="SP_6_4" targetRef="GW_Plan_Time" />
+    <bpmn:sequenceFlow id="Flow_Time_6_5" sourceRef="GW_Plan_Time" targetRef="SP_6_5" />
+    <bpmn:sequenceFlow id="Flow_6_5_Time" sourceRef="SP_6_5" targetRef="GW_Plan_Time" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_Cost" sourceRef="GW_Plan" targetRef="GW_Plan_Cost" />
+    <bpmn:sequenceFlow id="Flow_Cost_GWPlan" sourceRef="GW_Plan_Cost" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_Cost_7_1" sourceRef="GW_Plan_Cost" targetRef="SP_7_1" />
+    <bpmn:sequenceFlow id="Flow_7_1_Cost" sourceRef="SP_7_1" targetRef="GW_Plan_Cost" />
+    <bpmn:sequenceFlow id="Flow_Cost_7_2" sourceRef="GW_Plan_Cost" targetRef="SP_7_2" />
+    <bpmn:sequenceFlow id="Flow_7_2_Cost" sourceRef="SP_7_2" targetRef="GW_Plan_Cost" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_8_1" sourceRef="GW_Plan" targetRef="SP_8_1" />
+    <bpmn:sequenceFlow id="Flow_8_1_GWPlan" sourceRef="SP_8_1" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_9_1" sourceRef="GW_Plan" targetRef="SP_9_1" />
+    <bpmn:sequenceFlow id="Flow_9_1_GWPlan" sourceRef="SP_9_1" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_10_2" sourceRef="GW_Plan" targetRef="SP_10_2" />
+    <bpmn:sequenceFlow id="Flow_10_2_GWPlan" sourceRef="SP_10_2" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_12_1" sourceRef="GW_Plan" targetRef="SP_12_1" />
+    <bpmn:sequenceFlow id="Flow_12_1_GWPlan" sourceRef="SP_12_1" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_Risk" sourceRef="GW_Plan" targetRef="GW_Plan_Risk" />
+    <bpmn:sequenceFlow id="Flow_Risk_GWPlan" sourceRef="GW_Plan_Risk" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_Risk_11_1" sourceRef="GW_Plan_Risk" targetRef="SP_11_1" />
+    <bpmn:sequenceFlow id="Flow_11_1_Risk" sourceRef="SP_11_1" targetRef="GW_Plan_Risk" />
+    <bpmn:sequenceFlow id="Flow_Risk_11_2" sourceRef="GW_Plan_Risk" targetRef="SP_11_2" />
+    <bpmn:sequenceFlow id="Flow_11_2_Risk" sourceRef="SP_11_2" targetRef="GW_Plan_Risk" />
+    <bpmn:sequenceFlow id="Flow_Risk_11_3" sourceRef="GW_Plan_Risk" targetRef="SP_11_3" />
+    <bpmn:sequenceFlow id="Flow_11_3_Risk" sourceRef="SP_11_3" targetRef="GW_Plan_Risk" />
+    <bpmn:sequenceFlow id="Flow_Risk_11_4" sourceRef="GW_Plan_Risk" targetRef="SP_11_4" />
+    <bpmn:sequenceFlow id="Flow_11_4_Risk" sourceRef="SP_11_4" targetRef="GW_Plan_Risk" />
+    <bpmn:sequenceFlow id="Flow_Risk_11_5" sourceRef="GW_Plan_Risk" targetRef="SP_11_5" />
+    <bpmn:sequenceFlow id="Flow_11_5_Risk" sourceRef="SP_11_5" targetRef="GW_Plan_Risk" />
+    <bpmn:sequenceFlow id="Flow_GWPlan_GWCentral" sourceRef="GW_Plan" targetRef="GW_Central" />
+    <bpmn:sequenceFlow id="Flow_GWCentral_GWPlan" sourceRef="GW_Central" targetRef="GW_Plan" />
+    <bpmn:sequenceFlow id="Flow_GWCentral_GWExec" sourceRef="GW_Central" targetRef="GW_Exec" />
+    <bpmn:sequenceFlow id="Flow_GWExec_GWCentral" sourceRef="GW_Exec" targetRef="GW_Central" />
+    <bpmn:sequenceFlow id="Flow_GWCentral_GWMC" sourceRef="GW_Central" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_GWMC_GWCentral" sourceRef="GW_MC" targetRef="GW_Central" />
+    <bpmn:sequenceFlow id="Flow_GWCentral_GWClose" sourceRef="GW_Central" targetRef="GW_Close" />
+    <bpmn:sequenceFlow id="Flow_4_3_GWExec" sourceRef="SP_4_3" targetRef="GW_Exec" />
+    <bpmn:sequenceFlow id="Flow_GWExec_4_3" sourceRef="GW_Exec" targetRef="SP_4_3" />
+    <bpmn:sequenceFlow id="Flow_GWExec_8_2" sourceRef="GW_Exec" targetRef="SP_8_2" />
+    <bpmn:sequenceFlow id="Flow_8_2_GWExec" sourceRef="SP_8_2" targetRef="GW_Exec" />
+    <bpmn:sequenceFlow id="Flow_GWExec_HR" sourceRef="GW_Exec" targetRef="GW_Exec_HR" />
+    <bpmn:sequenceFlow id="Flow_HR_GWExec" sourceRef="GW_Exec_HR" targetRef="GW_Exec" />
+    <bpmn:sequenceFlow id="Flow_HR_9_2" sourceRef="GW_Exec_HR" targetRef="SP_9_2" />
+    <bpmn:sequenceFlow id="Flow_9_2_HR" sourceRef="SP_9_2" targetRef="GW_Exec_HR" />
+    <bpmn:sequenceFlow id="Flow_HR_9_3" sourceRef="GW_Exec_HR" targetRef="SP_9_3" />
+    <bpmn:sequenceFlow id="Flow_9_3_HR" sourceRef="SP_9_3" targetRef="GW_Exec_HR" />
+    <bpmn:sequenceFlow id="Flow_HR_9_4" sourceRef="GW_Exec_HR" targetRef="SP_9_4" />
+    <bpmn:sequenceFlow id="Flow_9_4_HR" sourceRef="SP_9_4" targetRef="GW_Exec_HR" />
+    <bpmn:sequenceFlow id="Flow_GWExec_Comm" sourceRef="GW_Exec" targetRef="GW_Exec_Comm" />
+    <bpmn:sequenceFlow id="Flow_Comm_GWExec" sourceRef="GW_Exec_Comm" targetRef="GW_Exec" />
+    <bpmn:sequenceFlow id="Flow_Comm_10_3" sourceRef="GW_Exec_Comm" targetRef="SP_10_3" />
+    <bpmn:sequenceFlow id="Flow_10_3_Comm" sourceRef="SP_10_3" targetRef="GW_Exec_Comm" />
+    <bpmn:sequenceFlow id="Flow_Comm_10_4" sourceRef="GW_Exec_Comm" targetRef="SP_10_4" />
+    <bpmn:sequenceFlow id="Flow_10_4_Comm" sourceRef="SP_10_4" targetRef="GW_Exec_Comm" />
+    <bpmn:sequenceFlow id="Flow_GWExec_12_2" sourceRef="GW_Exec" targetRef="SP_12_2" />
+    <bpmn:sequenceFlow id="Flow_12_2_GWExec" sourceRef="SP_12_2" targetRef="GW_Exec" />
+    <bpmn:sequenceFlow id="Flow_GWMC_Scope" sourceRef="GW_MC" targetRef="GW_MC_Scope" />
+    <bpmn:sequenceFlow id="Flow_Scope_GWMC" sourceRef="GW_MC_Scope" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_MCScope_5_4" sourceRef="GW_MC_Scope" targetRef="SP_5_4" />
+    <bpmn:sequenceFlow id="Flow_5_4_MCScope" sourceRef="SP_5_4" targetRef="GW_MC_Scope" />
+    <bpmn:sequenceFlow id="Flow_MCScope_5_5" sourceRef="GW_MC_Scope" targetRef="SP_5_5" />
+    <bpmn:sequenceFlow id="Flow_5_5_MCScope" sourceRef="SP_5_5" targetRef="GW_MC_Scope" />
+    <bpmn:sequenceFlow id="Flow_GWMC_4_4" sourceRef="GW_MC" targetRef="SP_4_4" />
+    <bpmn:sequenceFlow id="Flow_4_4_GWMC" sourceRef="SP_4_4" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_GWMC_4_5" sourceRef="GW_MC" targetRef="SP_4_5" />
+    <bpmn:sequenceFlow id="Flow_4_5_GWMC" sourceRef="SP_4_5" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_GWMC_6_6" sourceRef="GW_MC" targetRef="SP_6_6" />
+    <bpmn:sequenceFlow id="Flow_6_6_GWMC" sourceRef="SP_6_6" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_GWMC_7_3" sourceRef="GW_MC" targetRef="SP_7_3" />
+    <bpmn:sequenceFlow id="Flow_7_3_GWMC" sourceRef="SP_7_3" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_GWMC_8_3" sourceRef="GW_MC" targetRef="SP_8_3" />
+    <bpmn:sequenceFlow id="Flow_8_3_GWMC" sourceRef="SP_8_3" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_GWMC_10_5" sourceRef="GW_MC" targetRef="SP_10_5" />
+    <bpmn:sequenceFlow id="Flow_10_5_GWMC" sourceRef="SP_10_5" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_GWMC_11_6" sourceRef="GW_MC" targetRef="SP_11_6" />
+    <bpmn:sequenceFlow id="Flow_11_6_GWMC" sourceRef="SP_11_6" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_GWMC_12_3" sourceRef="GW_MC" targetRef="SP_12_3" />
+    <bpmn:sequenceFlow id="Flow_12_3_GWMC" sourceRef="SP_12_3" targetRef="GW_MC" />
+    <bpmn:sequenceFlow id="Flow_GWClose_12_4" sourceRef="GW_Close" targetRef="SP_12_4" />
+    <bpmn:sequenceFlow id="Flow_12_4_GWClose" sourceRef="SP_12_4" targetRef="GW_Close" />
+    <bpmn:sequenceFlow id="Flow_GWClose_4_6" sourceRef="GW_Close" targetRef="SP_4_6" />
+    <bpmn:sequenceFlow id="Flow_4_6_GWClose" sourceRef="SP_4_6" targetRef="GW_Close" />
+    <bpmn:sequenceFlow id="Flow_GWClose_End" sourceRef="GW_Close" targetRef="EndEvent_1" />
+    <bpmn:group id="Group_Initiating" categoryValueRef="Cat_Init" />
+    <bpmn:group id="Group_Init_Comm" categoryValueRef="Cat_Comm" />
+    <bpmn:group id="Group_Planning" categoryValueRef="Cat_Plan" />
+    <bpmn:group id="Group_Plan_Scope" categoryValueRef="Cat_Scope" />
+    <bpmn:group id="Group_Plan_Time" categoryValueRef="Cat_Time" />
+    <bpmn:group id="Group_Plan_Cost" categoryValueRef="Cat_Cost" />
+    <bpmn:group id="Group_Plan_Qual" categoryValueRef="Cat_Qual" />
+    <bpmn:group id="Group_Plan_HR" categoryValueRef="Cat_HR" />
+    <bpmn:group id="Group_Plan_Comm" categoryValueRef="Cat_Comm" />
+    <bpmn:group id="Group_Plan_Risk" categoryValueRef="Cat_Risk" />
+    <bpmn:group id="Group_Plan_Proc" categoryValueRef="Cat_Proc" />
+    <bpmn:group id="Group_Executing" categoryValueRef="Cat_Exec" />
+    <bpmn:group id="Group_Exec_Qual" categoryValueRef="Cat_Qual" />
+    <bpmn:group id="Group_Exec_HR" categoryValueRef="Cat_HR" />
+    <bpmn:group id="Group_Exec_Comm" categoryValueRef="Cat_Comm" />
+    <bpmn:group id="Group_Exec_Proc" categoryValueRef="Cat_Proc" />
+    <bpmn:group id="Group_MC" categoryValueRef="Cat_MC" />
+    <bpmn:group id="Group_MC_Scope" categoryValueRef="Cat_Scope" />
+    <bpmn:group id="Group_MC_Time" categoryValueRef="Cat_Time" />
+    <bpmn:group id="Group_MC_Cost" categoryValueRef="Cat_Cost" />
+    <bpmn:group id="Group_MC_Qual" categoryValueRef="Cat_Qual" />
+    <bpmn:group id="Group_MC_Comm" categoryValueRef="Cat_Comm" />
+    <bpmn:group id="Group_MC_Risk" categoryValueRef="Cat_Risk" />
+    <bpmn:group id="Group_MC_Proc" categoryValueRef="Cat_Proc" />
+    <bpmn:group id="Group_Closing" categoryValueRef="Cat_Close" />
+    <bpmn:group id="Group_Close_Proc" categoryValueRef="Cat_Proc" />
+  </bpmn:process>
+  <bpmn:category id="Cat_Main">
+    <bpmn:categoryValue id="Cat_Init" value="Initiating Process Group" />
+    <bpmn:categoryValue id="Cat_Plan" value="Planning Process Group" />
+    <bpmn:categoryValue id="Cat_Exec" value="Executing Process Group" />
+    <bpmn:categoryValue id="Cat_MC" value="Monitoring &#38; Controlling Process Group" />
+    <bpmn:categoryValue id="Cat_Close" value="Closing Process Group" />
+    <bpmn:categoryValue id="Cat_Scope" value="Project Scope Management" />
+    <bpmn:categoryValue id="Cat_Time" value="Project Time Management" />
+    <bpmn:categoryValue id="Cat_Cost" value="Project Cost Management" />
+    <bpmn:categoryValue id="Cat_Qual" value="Project Quality Management" />
+    <bpmn:categoryValue id="Cat_HR" value="Project Human Resource Management" />
+    <bpmn:categoryValue id="Cat_Comm" value="Project Communications Management" />
+    <bpmn:categoryValue id="Cat_Risk" value="Project Risk Management" />
+    <bpmn:categoryValue id="Cat_Proc" value="Project Procurement Management" />
+  </bpmn:category>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_PMBOK_Overall">
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="StartEvent_1">
+        <dc:Bounds x="160" y="582" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End" bpmnElement="EndEvent_1">
+        <dc:Bounds x="2310" y="672" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Init" bpmnElement="GW_Init">
+        <dc:Bounds x="325" y="665" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Plan" bpmnElement="GW_Plan">
+        <dc:Bounds x="825" y="665" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Plan_Scope" bpmnElement="GW_Plan_Scope">
+        <dc:Bounds x="740" y="195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Plan_Time" bpmnElement="GW_Plan_Time">
+        <dc:Bounds x="915" y="260" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Plan_Cost" bpmnElement="GW_Plan_Cost">
+        <dc:Bounds x="945" y="565" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Plan_Risk" bpmnElement="GW_Plan_Risk">
+        <dc:Bounds x="825" y="1095" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Central" bpmnElement="GW_Central">
+        <dc:Bounds x="1250" y="665" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Exec" bpmnElement="GW_Exec">
+        <dc:Bounds x="1590" y="345" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Exec_HR" bpmnElement="GW_Exec_HR">
+        <dc:Bounds x="1690" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Exec_Comm" bpmnElement="GW_Exec_Comm">
+        <dc:Bounds x="1690" y="405" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_MC" bpmnElement="GW_MC">
+        <dc:Bounds x="1590" y="1065" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_MC_Scope" bpmnElement="GW_MC_Scope">
+        <dc:Bounds x="1462" y="890" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW_Close" bpmnElement="GW_Close">
+        <dc:Bounds x="2120" y="665" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_4_1" bpmnElement="SP_4_1" isExpanded="false">
+        <dc:Bounds x="260" y="570" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_10_1" bpmnElement="SP_10_1" isExpanded="false">
+        <dc:Bounds x="260" y="760" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_4_2" bpmnElement="SP_4_2" isExpanded="false">
+        <dc:Bounds x="545" y="660" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_5_1" bpmnElement="SP_5_1" isExpanded="false">
+        <dc:Bounds x="545" y="115" width="170" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_5_2" bpmnElement="SP_5_2" isExpanded="false">
+        <dc:Bounds x="545" y="190" width="170" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_5_3" bpmnElement="SP_5_3" isExpanded="false">
+        <dc:Bounds x="545" y="265" width="170" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_6_1" bpmnElement="SP_6_1" isExpanded="false">
+        <dc:Bounds x="1005" y="115" width="190" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_6_2" bpmnElement="SP_6_2" isExpanded="false">
+        <dc:Bounds x="1005" y="185" width="190" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_6_3" bpmnElement="SP_6_3" isExpanded="false">
+        <dc:Bounds x="1005" y="257" width="190" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_6_4" bpmnElement="SP_6_4" isExpanded="false">
+        <dc:Bounds x="1005" y="329" width="190" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_6_5" bpmnElement="SP_6_5" isExpanded="false">
+        <dc:Bounds x="1005" y="401" width="190" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_7_1" bpmnElement="SP_7_1" isExpanded="false">
+        <dc:Bounds x="1020" y="528" width="175" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_7_2" bpmnElement="SP_7_2" isExpanded="false">
+        <dc:Bounds x="1020" y="596" width="175" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_8_1" bpmnElement="SP_8_1" isExpanded="false">
+        <dc:Bounds x="985" y="745" width="185" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_9_1" bpmnElement="SP_9_1" isExpanded="false">
+        <dc:Bounds x="985" y="850" width="185" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_10_2" bpmnElement="SP_10_2" isExpanded="false">
+        <dc:Bounds x="985" y="955" width="185" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_11_1" bpmnElement="SP_11_1" isExpanded="false">
+        <dc:Bounds x="580" y="1070" width="210" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_11_2" bpmnElement="SP_11_2" isExpanded="false">
+        <dc:Bounds x="580" y="1140" width="210" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_11_3" bpmnElement="SP_11_3" isExpanded="false">
+        <dc:Bounds x="745" y="1210" width="210" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_11_4" bpmnElement="SP_11_4" isExpanded="false">
+        <dc:Bounds x="910" y="1140" width="210" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_11_5" bpmnElement="SP_11_5" isExpanded="false">
+        <dc:Bounds x="910" y="1070" width="210" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_12_1" bpmnElement="SP_12_1" isExpanded="false">
+        <dc:Bounds x="545" y="870" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_4_3" bpmnElement="SP_4_3" isExpanded="false">
+        <dc:Bounds x="1350" y="340" width="200" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_8_2" bpmnElement="SP_8_2" isExpanded="false">
+        <dc:Bounds x="1360" y="112" width="190" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_9_2" bpmnElement="SP_9_2" isExpanded="false">
+        <dc:Bounds x="1765" y="112" width="180" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_9_3" bpmnElement="SP_9_3" isExpanded="false">
+        <dc:Bounds x="1765" y="182" width="180" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_9_4" bpmnElement="SP_9_4" isExpanded="false">
+        <dc:Bounds x="1765" y="252" width="180" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_10_3" bpmnElement="SP_10_3" isExpanded="false">
+        <dc:Bounds x="1765" y="370" width="180" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_10_4" bpmnElement="SP_10_4" isExpanded="false">
+        <dc:Bounds x="1765" y="442" width="180" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_12_2" bpmnElement="SP_12_2" isExpanded="false">
+        <dc:Bounds x="1735" y="565" width="195" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_4_4" bpmnElement="SP_4_4" isExpanded="false">
+        <dc:Bounds x="1345" y="1025" width="200" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_4_5" bpmnElement="SP_4_5" isExpanded="false">
+        <dc:Bounds x="1345" y="1115" width="200" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_5_4" bpmnElement="SP_5_4" isExpanded="false">
+        <dc:Bounds x="1345" y="790" width="135" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_5_5" bpmnElement="SP_5_5" isExpanded="false">
+        <dc:Bounds x="1495" y="790" width="135" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_6_6" bpmnElement="SP_6_6" isExpanded="false">
+        <dc:Bounds x="1725" y="787" width="195" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_7_3" bpmnElement="SP_7_3" isExpanded="false">
+        <dc:Bounds x="1725" y="890" width="195" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_8_3" bpmnElement="SP_8_3" isExpanded="false">
+        <dc:Bounds x="1725" y="993" width="195" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_10_5" bpmnElement="SP_10_5" isExpanded="false">
+        <dc:Bounds x="1725" y="1096" width="195" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_11_6" bpmnElement="SP_11_6" isExpanded="false">
+        <dc:Bounds x="1725" y="1199" width="195" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_12_3" bpmnElement="SP_12_3" isExpanded="false">
+        <dc:Bounds x="1725" y="1302" width="195" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_4_6" bpmnElement="SP_4_6" isExpanded="false">
+        <dc:Bounds x="2055" y="760" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_12_4" bpmnElement="SP_12_4" isExpanded="false">
+        <dc:Bounds x="2055" y="578" width="180" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Initiating" bpmnElement="Group_Initiating">
+        <dc:Bounds x="230" y="490" width="240" height="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="284" y="502" width="132" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Init_Comm" bpmnElement="Group_Init_Comm">
+        <dc:Bounds x="245" y="735" width="210" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="245" y="743" width="210" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Planning" bpmnElement="Group_Planning">
+        <dc:Bounds x="510" y="40" width="720" height="1255" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="788" y="47" width="123" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Plan_Scope" bpmnElement="Group_Plan_Scope">
+        <dc:Bounds x="530" y="80" width="280" height="265" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="544" y="86" width="182" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Plan_Time" bpmnElement="Group_Plan_Time">
+        <dc:Bounds x="890" y="80" width="320" height="405" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1011" y="86" width="133" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Plan_Cost" bpmnElement="Group_Plan_Cost">
+        <dc:Bounds x="930" y="495" width="280" height="170" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1009" y="502" width="137" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Plan_Qual" bpmnElement="Group_Plan_Qual">
+        <dc:Bounds x="960" y="715" width="235" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1002" y="726" width="151" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Plan_HR" bpmnElement="Group_Plan_HR">
+        <dc:Bounds x="960" y="820" width="235" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1018" y="820" width="119" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Plan_Comm" bpmnElement="Group_Plan_Comm">
+        <dc:Bounds x="960" y="925" width="235" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="965" y="933" width="225" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Plan_Risk" bpmnElement="Group_Plan_Risk">
+        <dc:Bounds x="560" y="1035" width="635" height="245" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="899" y="1048" width="142" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Plan_Proc" bpmnElement="Group_Plan_Proc">
+        <dc:Bounds x="530" y="835" width="210" height="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="537" y="851" width="195" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Executing" bpmnElement="Group_Executing">
+        <dc:Bounds x="1320" y="40" width="660" height="620" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1580" y="47" width="170" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Exec_Qual" bpmnElement="Group_Exec_Qual">
+        <dc:Bounds x="1340" y="80" width="230" height="100" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1350" y="93" width="200" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Exec_HR" bpmnElement="Group_Exec_HR">
+        <dc:Bounds x="1670" y="80" width="290" height="245" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1712" y="93" width="216" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Exec_Comm" bpmnElement="Group_Exec_Comm">
+        <dc:Bounds x="1670" y="335" width="290" height="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1715" y="350" width="215" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Exec_Proc" bpmnElement="Group_Exec_Proc">
+        <dc:Bounds x="1670" y="530" width="290" height="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1741" y="543" width="183" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_MC" bpmnElement="Group_MC">
+        <dc:Bounds x="1320" y="720" width="660" height="660" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1568" y="726" width="194" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_MC_Scope" bpmnElement="Group_MC_Scope">
+        <dc:Bounds x="1335" y="755" width="310" height="205" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1402" y="766" width="170" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_MC_Time" bpmnElement="Group_MC_Time">
+        <dc:Bounds x="1685" y="755" width="275" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1748" y="766" width="150" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_MC_Cost" bpmnElement="Group_MC_Cost">
+        <dc:Bounds x="1685" y="858" width="275" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1749" y="861" width="131" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_MC_Qual" bpmnElement="Group_MC_Qual">
+        <dc:Bounds x="1685" y="961" width="275" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1733" y="966" width="180" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_MC_Comm" bpmnElement="Group_MC_Comm">
+        <dc:Bounds x="1685" y="1064" width="275" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1718" y="1073" width="193" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_MC_Risk" bpmnElement="Group_MC_Risk">
+        <dc:Bounds x="1685" y="1167" width="275" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1742" y="1173" width="146" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_MC_Proc" bpmnElement="Group_MC_Proc">
+        <dc:Bounds x="1685" y="1270" width="275" height="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1713" y="1283" width="220" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Closing" bpmnElement="Group_Closing">
+        <dc:Bounds x="2020" y="510" width="250" height="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2088" y="523" width="114" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group_Close_Proc" bpmnElement="Group_Close_Proc">
+        <dc:Bounds x="2035" y="545" width="220" height="100" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2061" y="553" width="168" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Start_4_1" bpmnElement="Flow_Start_4_1">
+        <di:waypoint x="196" y="600" />
+        <di:waypoint x="260" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_4_1_GWInit" bpmnElement="Flow_4_1_GWInit">
+        <di:waypoint x="350" y="630" />
+        <di:waypoint x="350" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWInit_4_1" bpmnElement="Flow_GWInit_4_1">
+        <di:waypoint x="350" y="665" />
+        <di:waypoint x="350" y="630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWInit_10_1" bpmnElement="Flow_GWInit_10_1">
+        <di:waypoint x="350" y="715" />
+        <di:waypoint x="350" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_10_1_GWInit" bpmnElement="Flow_10_1_GWInit">
+        <di:waypoint x="350" y="760" />
+        <di:waypoint x="350" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWInit_4_2" bpmnElement="Flow_GWInit_4_2">
+        <di:waypoint x="375" y="690" />
+        <di:waypoint x="545" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_4_2_GWPlan" bpmnElement="Flow_4_2_GWPlan">
+        <di:waypoint x="725" y="690" />
+        <di:waypoint x="825" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_4_2" bpmnElement="Flow_GWPlan_4_2">
+        <di:waypoint x="825" y="690" />
+        <di:waypoint x="725" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_Scope" bpmnElement="Flow_GWPlan_Scope">
+        <di:waypoint x="850" y="665" />
+        <di:waypoint x="850" y="220" />
+        <di:waypoint x="790" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Scope_GWPlan" bpmnElement="Flow_Scope_GWPlan">
+        <di:waypoint x="790" y="220" />
+        <di:waypoint x="850" y="220" />
+        <di:waypoint x="850" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Scope_5_1" bpmnElement="Flow_Scope_5_1">
+        <di:waypoint x="765" y="195" />
+        <di:waypoint x="765" y="145" />
+        <di:waypoint x="715" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_5_1_Scope" bpmnElement="Flow_5_1_Scope">
+        <di:waypoint x="715" y="145" />
+        <di:waypoint x="765" y="145" />
+        <di:waypoint x="765" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Scope_5_2" bpmnElement="Flow_Scope_5_2">
+        <di:waypoint x="740" y="220" />
+        <di:waypoint x="715" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_5_2_Scope" bpmnElement="Flow_5_2_Scope">
+        <di:waypoint x="715" y="220" />
+        <di:waypoint x="740" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Scope_5_3" bpmnElement="Flow_Scope_5_3">
+        <di:waypoint x="765" y="245" />
+        <di:waypoint x="765" y="295" />
+        <di:waypoint x="715" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_5_3_Scope" bpmnElement="Flow_5_3_Scope">
+        <di:waypoint x="715" y="295" />
+        <di:waypoint x="765" y="295" />
+        <di:waypoint x="765" y="245" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_Time" bpmnElement="Flow_GWPlan_Time">
+        <di:waypoint x="850" y="665" />
+        <di:waypoint x="850" y="285" />
+        <di:waypoint x="915" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Time_GWPlan" bpmnElement="Flow_Time_GWPlan">
+        <di:waypoint x="915" y="285" />
+        <di:waypoint x="850" y="285" />
+        <di:waypoint x="850" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Time_6_1" bpmnElement="Flow_Time_6_1">
+        <di:waypoint x="940" y="260" />
+        <di:waypoint x="940" y="143" />
+        <di:waypoint x="1005" y="143" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_6_1_Time" bpmnElement="Flow_6_1_Time">
+        <di:waypoint x="1005" y="143" />
+        <di:waypoint x="940" y="143" />
+        <di:waypoint x="940" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Time_6_2" bpmnElement="Flow_Time_6_2">
+        <di:waypoint x="940" y="260" />
+        <di:waypoint x="940" y="213" />
+        <di:waypoint x="1005" y="213" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_6_2_Time" bpmnElement="Flow_6_2_Time">
+        <di:waypoint x="1005" y="213" />
+        <di:waypoint x="940" y="213" />
+        <di:waypoint x="940" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Time_6_3" bpmnElement="Flow_Time_6_3">
+        <di:waypoint x="965" y="285" />
+        <di:waypoint x="1005" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_6_3_Time" bpmnElement="Flow_6_3_Time">
+        <di:waypoint x="1005" y="285" />
+        <di:waypoint x="965" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Time_6_4" bpmnElement="Flow_Time_6_4">
+        <di:waypoint x="940" y="310" />
+        <di:waypoint x="940" y="357" />
+        <di:waypoint x="1005" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_6_4_Time" bpmnElement="Flow_6_4_Time">
+        <di:waypoint x="1005" y="357" />
+        <di:waypoint x="940" y="357" />
+        <di:waypoint x="940" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Time_6_5" bpmnElement="Flow_Time_6_5">
+        <di:waypoint x="940" y="310" />
+        <di:waypoint x="940" y="429" />
+        <di:waypoint x="1005" y="429" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_6_5_Time" bpmnElement="Flow_6_5_Time">
+        <di:waypoint x="1005" y="429" />
+        <di:waypoint x="940" y="429" />
+        <di:waypoint x="940" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_Cost" bpmnElement="Flow_GWPlan_Cost">
+        <di:waypoint x="850" y="665" />
+        <di:waypoint x="850" y="590" />
+        <di:waypoint x="945" y="590" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Cost_GWPlan" bpmnElement="Flow_Cost_GWPlan">
+        <di:waypoint x="945" y="590" />
+        <di:waypoint x="850" y="590" />
+        <di:waypoint x="850" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Cost_7_1" bpmnElement="Flow_Cost_7_1">
+        <di:waypoint x="970" y="565" />
+        <di:waypoint x="970" y="556" />
+        <di:waypoint x="1020" y="556" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_7_1_Cost" bpmnElement="Flow_7_1_Cost">
+        <di:waypoint x="1020" y="556" />
+        <di:waypoint x="970" y="556" />
+        <di:waypoint x="970" y="565" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Cost_7_2" bpmnElement="Flow_Cost_7_2">
+        <di:waypoint x="970" y="615" />
+        <di:waypoint x="970" y="624" />
+        <di:waypoint x="1020" y="624" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_7_2_Cost" bpmnElement="Flow_7_2_Cost">
+        <di:waypoint x="1020" y="624" />
+        <di:waypoint x="970" y="624" />
+        <di:waypoint x="970" y="615" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_8_1" bpmnElement="Flow_GWPlan_8_1">
+        <di:waypoint x="850" y="715" />
+        <di:waypoint x="850" y="773" />
+        <di:waypoint x="985" y="773" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_8_1_GWPlan" bpmnElement="Flow_8_1_GWPlan">
+        <di:waypoint x="985" y="773" />
+        <di:waypoint x="850" y="773" />
+        <di:waypoint x="850" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_9_1" bpmnElement="Flow_GWPlan_9_1">
+        <di:waypoint x="850" y="715" />
+        <di:waypoint x="850" y="878" />
+        <di:waypoint x="985" y="878" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_9_1_GWPlan" bpmnElement="Flow_9_1_GWPlan">
+        <di:waypoint x="985" y="878" />
+        <di:waypoint x="850" y="878" />
+        <di:waypoint x="850" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_10_2" bpmnElement="Flow_GWPlan_10_2">
+        <di:waypoint x="850" y="715" />
+        <di:waypoint x="850" y="983" />
+        <di:waypoint x="985" y="983" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_10_2_GWPlan" bpmnElement="Flow_10_2_GWPlan">
+        <di:waypoint x="985" y="983" />
+        <di:waypoint x="850" y="983" />
+        <di:waypoint x="850" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_12_1" bpmnElement="Flow_GWPlan_12_1">
+        <di:waypoint x="850" y="715" />
+        <di:waypoint x="850" y="900" />
+        <di:waypoint x="725" y="900" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_12_1_GWPlan" bpmnElement="Flow_12_1_GWPlan">
+        <di:waypoint x="725" y="900" />
+        <di:waypoint x="850" y="900" />
+        <di:waypoint x="850" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_Risk" bpmnElement="Flow_GWPlan_Risk">
+        <di:waypoint x="850" y="715" />
+        <di:waypoint x="850" y="1095" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Risk_GWPlan" bpmnElement="Flow_Risk_GWPlan">
+        <di:waypoint x="850" y="1095" />
+        <di:waypoint x="850" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Risk_11_1" bpmnElement="Flow_Risk_11_1">
+        <di:waypoint x="825" y="1120" />
+        <di:waypoint x="810" y="1120" />
+        <di:waypoint x="810" y="1098" />
+        <di:waypoint x="790" y="1098" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_11_1_Risk" bpmnElement="Flow_11_1_Risk">
+        <di:waypoint x="790" y="1098" />
+        <di:waypoint x="810" y="1098" />
+        <di:waypoint x="810" y="1120" />
+        <di:waypoint x="825" y="1120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Risk_11_2" bpmnElement="Flow_Risk_11_2">
+        <di:waypoint x="825" y="1120" />
+        <di:waypoint x="810" y="1120" />
+        <di:waypoint x="810" y="1168" />
+        <di:waypoint x="790" y="1168" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_11_2_Risk" bpmnElement="Flow_11_2_Risk">
+        <di:waypoint x="790" y="1168" />
+        <di:waypoint x="810" y="1168" />
+        <di:waypoint x="810" y="1120" />
+        <di:waypoint x="825" y="1120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Risk_11_3" bpmnElement="Flow_Risk_11_3">
+        <di:waypoint x="850" y="1145" />
+        <di:waypoint x="850" y="1210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_11_3_Risk" bpmnElement="Flow_11_3_Risk">
+        <di:waypoint x="850" y="1210" />
+        <di:waypoint x="850" y="1145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Risk_11_4" bpmnElement="Flow_Risk_11_4">
+        <di:waypoint x="875" y="1120" />
+        <di:waypoint x="890" y="1120" />
+        <di:waypoint x="890" y="1168" />
+        <di:waypoint x="910" y="1168" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_11_4_Risk" bpmnElement="Flow_11_4_Risk">
+        <di:waypoint x="910" y="1168" />
+        <di:waypoint x="890" y="1168" />
+        <di:waypoint x="890" y="1120" />
+        <di:waypoint x="875" y="1120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Risk_11_5" bpmnElement="Flow_Risk_11_5">
+        <di:waypoint x="875" y="1120" />
+        <di:waypoint x="890" y="1120" />
+        <di:waypoint x="890" y="1098" />
+        <di:waypoint x="910" y="1098" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_11_5_Risk" bpmnElement="Flow_11_5_Risk">
+        <di:waypoint x="910" y="1098" />
+        <di:waypoint x="890" y="1098" />
+        <di:waypoint x="890" y="1120" />
+        <di:waypoint x="875" y="1120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWPlan_GWCentral" bpmnElement="Flow_GWPlan_GWCentral">
+        <di:waypoint x="875" y="690" />
+        <di:waypoint x="1250" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWCentral_GWPlan" bpmnElement="Flow_GWCentral_GWPlan">
+        <di:waypoint x="1250" y="690" />
+        <di:waypoint x="875" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWCentral_GWExec" bpmnElement="Flow_GWCentral_GWExec">
+        <di:waypoint x="1275" y="665" />
+        <di:waypoint x="1275" y="440" />
+        <di:waypoint x="1615" y="440" />
+        <di:waypoint x="1615" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWExec_GWCentral" bpmnElement="Flow_GWExec_GWCentral">
+        <di:waypoint x="1615" y="395" />
+        <di:waypoint x="1615" y="440" />
+        <di:waypoint x="1275" y="440" />
+        <di:waypoint x="1275" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWCentral_GWMC" bpmnElement="Flow_GWCentral_GWMC">
+        <di:waypoint x="1275" y="715" />
+        <di:waypoint x="1275" y="1005" />
+        <di:waypoint x="1615" y="1005" />
+        <di:waypoint x="1615" y="1065" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_GWCentral" bpmnElement="Flow_GWMC_GWCentral">
+        <di:waypoint x="1615" y="1065" />
+        <di:waypoint x="1615" y="1005" />
+        <di:waypoint x="1275" y="1005" />
+        <di:waypoint x="1275" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWCentral_GWClose" bpmnElement="Flow_GWCentral_GWClose">
+        <di:waypoint x="1300" y="690" />
+        <di:waypoint x="2120" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_4_3_GWExec" bpmnElement="Flow_4_3_GWExec">
+        <di:waypoint x="1550" y="370" />
+        <di:waypoint x="1590" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWExec_4_3" bpmnElement="Flow_GWExec_4_3">
+        <di:waypoint x="1590" y="370" />
+        <di:waypoint x="1550" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWExec_8_2" bpmnElement="Flow_GWExec_8_2">
+        <di:waypoint x="1615" y="345" />
+        <di:waypoint x="1615" y="260" />
+        <di:waypoint x="1455" y="260" />
+        <di:waypoint x="1455" y="168" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_8_2_GWExec" bpmnElement="Flow_8_2_GWExec">
+        <di:waypoint x="1455" y="168" />
+        <di:waypoint x="1455" y="260" />
+        <di:waypoint x="1615" y="260" />
+        <di:waypoint x="1615" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWExec_HR" bpmnElement="Flow_GWExec_HR">
+        <di:waypoint x="1615" y="345" />
+        <di:waypoint x="1615" y="210" />
+        <di:waypoint x="1690" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_HR_GWExec" bpmnElement="Flow_HR_GWExec">
+        <di:waypoint x="1690" y="210" />
+        <di:waypoint x="1615" y="210" />
+        <di:waypoint x="1615" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_HR_9_2" bpmnElement="Flow_HR_9_2">
+        <di:waypoint x="1715" y="185" />
+        <di:waypoint x="1715" y="140" />
+        <di:waypoint x="1765" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_9_2_HR" bpmnElement="Flow_9_2_HR">
+        <di:waypoint x="1765" y="140" />
+        <di:waypoint x="1715" y="140" />
+        <di:waypoint x="1715" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_HR_9_3" bpmnElement="Flow_HR_9_3">
+        <di:waypoint x="1740" y="210" />
+        <di:waypoint x="1765" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_9_3_HR" bpmnElement="Flow_9_3_HR">
+        <di:waypoint x="1765" y="210" />
+        <di:waypoint x="1740" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_HR_9_4" bpmnElement="Flow_HR_9_4">
+        <di:waypoint x="1715" y="235" />
+        <di:waypoint x="1715" y="280" />
+        <di:waypoint x="1765" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_9_4_HR" bpmnElement="Flow_9_4_HR">
+        <di:waypoint x="1765" y="280" />
+        <di:waypoint x="1715" y="280" />
+        <di:waypoint x="1715" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWExec_Comm" bpmnElement="Flow_GWExec_Comm">
+        <di:waypoint x="1640" y="370" />
+        <di:waypoint x="1655" y="370" />
+        <di:waypoint x="1655" y="430" />
+        <di:waypoint x="1690" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Comm_GWExec" bpmnElement="Flow_Comm_GWExec">
+        <di:waypoint x="1690" y="430" />
+        <di:waypoint x="1655" y="430" />
+        <di:waypoint x="1655" y="370" />
+        <di:waypoint x="1640" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Comm_10_3" bpmnElement="Flow_Comm_10_3">
+        <di:waypoint x="1715" y="405" />
+        <di:waypoint x="1715" y="398" />
+        <di:waypoint x="1765" y="398" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_10_3_Comm" bpmnElement="Flow_10_3_Comm">
+        <di:waypoint x="1765" y="398" />
+        <di:waypoint x="1715" y="398" />
+        <di:waypoint x="1715" y="405" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Comm_10_4" bpmnElement="Flow_Comm_10_4">
+        <di:waypoint x="1715" y="455" />
+        <di:waypoint x="1715" y="470" />
+        <di:waypoint x="1765" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_10_4_Comm" bpmnElement="Flow_10_4_Comm">
+        <di:waypoint x="1765" y="470" />
+        <di:waypoint x="1715" y="470" />
+        <di:waypoint x="1715" y="455" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWExec_12_2" bpmnElement="Flow_GWExec_12_2">
+        <di:waypoint x="1615" y="395" />
+        <di:waypoint x="1615" y="593" />
+        <di:waypoint x="1735" y="593" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_12_2_GWExec" bpmnElement="Flow_12_2_GWExec">
+        <di:waypoint x="1735" y="593" />
+        <di:waypoint x="1615" y="593" />
+        <di:waypoint x="1615" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_Scope" bpmnElement="Flow_GWMC_Scope">
+        <di:waypoint x="1615" y="1065" />
+        <di:waypoint x="1615" y="1005" />
+        <di:waypoint x="1487" y="1005" />
+        <di:waypoint x="1487" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Scope_GWMC" bpmnElement="Flow_Scope_GWMC">
+        <di:waypoint x="1487" y="940" />
+        <di:waypoint x="1487" y="1005" />
+        <di:waypoint x="1615" y="1005" />
+        <di:waypoint x="1615" y="1065" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_MCScope_5_4" bpmnElement="Flow_MCScope_5_4">
+        <di:waypoint x="1462" y="915" />
+        <di:waypoint x="1412" y="915" />
+        <di:waypoint x="1412" y="846" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_5_4_MCScope" bpmnElement="Flow_5_4_MCScope">
+        <di:waypoint x="1412" y="846" />
+        <di:waypoint x="1412" y="915" />
+        <di:waypoint x="1462" y="915" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_MCScope_5_5" bpmnElement="Flow_MCScope_5_5">
+        <di:waypoint x="1512" y="915" />
+        <di:waypoint x="1562" y="915" />
+        <di:waypoint x="1562" y="846" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_5_5_MCScope" bpmnElement="Flow_5_5_MCScope">
+        <di:waypoint x="1562" y="846" />
+        <di:waypoint x="1562" y="915" />
+        <di:waypoint x="1512" y="915" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_4_4" bpmnElement="Flow_GWMC_4_4">
+        <di:waypoint x="1590" y="1090" />
+        <di:waypoint x="1570" y="1090" />
+        <di:waypoint x="1570" y="1055" />
+        <di:waypoint x="1545" y="1055" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_4_4_GWMC" bpmnElement="Flow_4_4_GWMC">
+        <di:waypoint x="1545" y="1055" />
+        <di:waypoint x="1570" y="1055" />
+        <di:waypoint x="1570" y="1090" />
+        <di:waypoint x="1590" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_4_5" bpmnElement="Flow_GWMC_4_5">
+        <di:waypoint x="1590" y="1090" />
+        <di:waypoint x="1570" y="1090" />
+        <di:waypoint x="1570" y="1145" />
+        <di:waypoint x="1545" y="1145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_4_5_GWMC" bpmnElement="Flow_4_5_GWMC">
+        <di:waypoint x="1545" y="1145" />
+        <di:waypoint x="1570" y="1145" />
+        <di:waypoint x="1570" y="1090" />
+        <di:waypoint x="1590" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_6_6" bpmnElement="Flow_GWMC_6_6">
+        <di:waypoint x="1640" y="1090" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1665" y="814" />
+        <di:waypoint x="1725" y="814" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_6_6_GWMC" bpmnElement="Flow_6_6_GWMC">
+        <di:waypoint x="1725" y="814" />
+        <di:waypoint x="1665" y="814" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1640" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_7_3" bpmnElement="Flow_GWMC_7_3">
+        <di:waypoint x="1640" y="1090" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1665" y="917" />
+        <di:waypoint x="1725" y="917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_7_3_GWMC" bpmnElement="Flow_7_3_GWMC">
+        <di:waypoint x="1725" y="917" />
+        <di:waypoint x="1665" y="917" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1640" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_8_3" bpmnElement="Flow_GWMC_8_3">
+        <di:waypoint x="1640" y="1090" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1665" y="1020" />
+        <di:waypoint x="1725" y="1020" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_8_3_GWMC" bpmnElement="Flow_8_3_GWMC">
+        <di:waypoint x="1725" y="1020" />
+        <di:waypoint x="1665" y="1020" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1640" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_10_5" bpmnElement="Flow_GWMC_10_5">
+        <di:waypoint x="1640" y="1090" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1665" y="1123" />
+        <di:waypoint x="1725" y="1123" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_10_5_GWMC" bpmnElement="Flow_10_5_GWMC">
+        <di:waypoint x="1725" y="1123" />
+        <di:waypoint x="1665" y="1123" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1640" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_11_6" bpmnElement="Flow_GWMC_11_6">
+        <di:waypoint x="1640" y="1090" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1665" y="1226" />
+        <di:waypoint x="1725" y="1226" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_11_6_GWMC" bpmnElement="Flow_11_6_GWMC">
+        <di:waypoint x="1725" y="1226" />
+        <di:waypoint x="1665" y="1226" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1640" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWMC_12_3" bpmnElement="Flow_GWMC_12_3">
+        <di:waypoint x="1640" y="1090" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1665" y="1329" />
+        <di:waypoint x="1725" y="1329" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_12_3_GWMC" bpmnElement="Flow_12_3_GWMC">
+        <di:waypoint x="1725" y="1329" />
+        <di:waypoint x="1665" y="1329" />
+        <di:waypoint x="1665" y="1090" />
+        <di:waypoint x="1640" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWClose_12_4" bpmnElement="Flow_GWClose_12_4">
+        <di:waypoint x="2145" y="665" />
+        <di:waypoint x="2145" y="634" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_12_4_GWClose" bpmnElement="Flow_12_4_GWClose">
+        <di:waypoint x="2145" y="634" />
+        <di:waypoint x="2145" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWClose_4_6" bpmnElement="Flow_GWClose_4_6">
+        <di:waypoint x="2145" y="715" />
+        <di:waypoint x="2145" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_4_6_GWClose" bpmnElement="Flow_4_6_GWClose">
+        <di:waypoint x="2145" y="760" />
+        <di:waypoint x="2145" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_GWClose_End" bpmnElement="Flow_GWClose_End">
+        <di:waypoint x="2170" y="690" />
+        <di:waypoint x="2310" y="690" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_SP_6_4">
+    <bpmndi:BPMNPlane id="BPMNPlane_SP_6_4" bpmnElement="SP_6_4">
+      <bpmndi:BPMNShape id="Shape_StartEvent_6_4" bpmnElement="StartEvent_6_4">
+        <dc:Bounds x="150" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="134" y="325" width="68" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_ActivityList" bpmnElement="DataObject_ActivityList">
+        <dc:Bounds x="150" y="75" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="131" y="132" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_ResourceRequirements" bpmnElement="DataObject_ResourceRequirements">
+        <dc:Bounds x="150" y="165" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="125" y="222" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_RiskRegister" bpmnElement="DataObject_RiskRegister">
+        <dc:Bounds x="150" y="415" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="126" y="472" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_SelectTechniques" bpmnElement="Gateway_SelectTechniques">
+        <dc:Bounds x="250" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="180" y="235" width="85" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ExpertJudgment" bpmnElement="Task_ExpertJudgment">
+        <dc:Bounds x="360" y="60" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AnalogousEstimating" bpmnElement="Task_AnalogousEstimating">
+        <dc:Bounds x="360" y="140" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ParametricEstimating" bpmnElement="Task_ParametricEstimating">
+        <dc:Bounds x="360" y="220" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ThreePointEstimating" bpmnElement="Task_ThreePointEstimating">
+        <dc:Bounds x="360" y="300" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_BottomUpEstimating" bpmnElement="Task_BottomUpEstimating">
+        <dc:Bounds x="360" y="380" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ReserveAnalysis" bpmnElement="Task_ReserveAnalysis">
+        <dc:Bounds x="360" y="460" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_MergeTechniques" bpmnElement="Gateway_MergeTechniques">
+        <dc:Bounds x="550" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="585" y="235" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_CheckEstimates" bpmnElement="Gateway_CheckEstimates" isMarkerVisible="true">
+        <dc:Bounds x="660" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="644" y="235" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_FinalizeOutputs" bpmnElement="Task_FinalizeOutputs">
+        <dc:Bounds x="770" y="270" width="110" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_DurationEstimates" bpmnElement="DataObject_DurationEstimates">
+        <dc:Bounds x="775" y="140" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="762" y="88" width="62" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_BasisOfEstimates" bpmnElement="DataObject_BasisOfEstimates">
+        <dc:Bounds x="855" y="140" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="842" y="102" width="62" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndEvent_6_4" bpmnElement="EndEvent_6_4">
+        <dc:Bounds x="920" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="906" y="325" width="64" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Assoc_ActList_Expert" bpmnElement="Assoc_ActList_Expert">
+        <di:waypoint x="186" y="95" />
+        <di:waypoint x="360" y="80" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_ActList_Analogous" bpmnElement="Assoc_ActList_Analogous">
+        <di:waypoint x="186" y="105" />
+        <di:waypoint x="360" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_ResReq_Parametric" bpmnElement="Assoc_ResReq_Parametric">
+        <di:waypoint x="186" y="195" />
+        <di:waypoint x="360" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Risk_ThreePoint" bpmnElement="Assoc_Risk_ThreePoint">
+        <di:waypoint x="186" y="430" />
+        <di:waypoint x="360" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_ResReq_BottomUp" bpmnElement="Assoc_ResReq_BottomUp">
+        <di:waypoint x="186" y="205" />
+        <di:waypoint x="360" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Risk_Reserve" bpmnElement="Assoc_Risk_Reserve">
+        <di:waypoint x="186" y="445" />
+        <di:waypoint x="360" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Out_Duration" bpmnElement="Assoc_Out_Duration">
+        <di:waypoint x="815" y="270" />
+        <di:waypoint x="795" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Out_Basis" bpmnElement="Assoc_Out_Basis">
+        <di:waypoint x="845" y="270" />
+        <di:waypoint x="870" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="186" y="300" />
+        <di:waypoint x="250" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech1" bpmnElement="Flow_Tech1">
+        <di:waypoint x="275" y="275" />
+        <di:waypoint x="275" y="90" />
+        <di:waypoint x="360" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech2" bpmnElement="Flow_Tech2">
+        <di:waypoint x="275" y="275" />
+        <di:waypoint x="275" y="170" />
+        <di:waypoint x="360" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech3" bpmnElement="Flow_Tech3">
+        <di:waypoint x="275" y="275" />
+        <di:waypoint x="275" y="250" />
+        <di:waypoint x="360" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech4" bpmnElement="Flow_Tech4">
+        <di:waypoint x="275" y="325" />
+        <di:waypoint x="275" y="330" />
+        <di:waypoint x="360" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech5" bpmnElement="Flow_Tech5">
+        <di:waypoint x="275" y="325" />
+        <di:waypoint x="275" y="410" />
+        <di:waypoint x="360" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech6" bpmnElement="Flow_Tech6">
+        <di:waypoint x="275" y="325" />
+        <di:waypoint x="275" y="490" />
+        <di:waypoint x="360" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge1" bpmnElement="Flow_Merge1">
+        <di:waypoint x="490" y="90" />
+        <di:waypoint x="575" y="90" />
+        <di:waypoint x="575" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge2" bpmnElement="Flow_Merge2">
+        <di:waypoint x="490" y="170" />
+        <di:waypoint x="575" y="170" />
+        <di:waypoint x="575" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge3" bpmnElement="Flow_Merge3">
+        <di:waypoint x="490" y="250" />
+        <di:waypoint x="575" y="250" />
+        <di:waypoint x="575" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge4" bpmnElement="Flow_Merge4">
+        <di:waypoint x="490" y="330" />
+        <di:waypoint x="575" y="330" />
+        <di:waypoint x="575" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge5" bpmnElement="Flow_Merge5">
+        <di:waypoint x="490" y="410" />
+        <di:waypoint x="575" y="410" />
+        <di:waypoint x="575" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge6" bpmnElement="Flow_Merge6">
+        <di:waypoint x="490" y="490" />
+        <di:waypoint x="575" y="490" />
+        <di:waypoint x="575" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="600" y="300" />
+        <di:waypoint x="660" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Feedback" bpmnElement="Flow_Feedback">
+        <di:waypoint x="685" y="325" />
+        <di:waypoint x="685" y="550" />
+        <di:waypoint x="275" y="550" />
+        <di:waypoint x="275" y="325" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="438" y="532" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Approved" bpmnElement="Flow_Approved">
+        <di:waypoint x="710" y="300" />
+        <di:waypoint x="770" y="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="731" y="282" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_End" bpmnElement="Flow_End">
+        <di:waypoint x="880" y="300" />
+        <di:waypoint x="920" y="300" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_SP_4_5">
+    <bpmndi:BPMNPlane id="BPMNPlane_SP_4_5" bpmnElement="SP_4_5">
+      <bpmndi:BPMNShape id="Shape_Lane_PM" bpmnElement="Lane_PM" isHorizontal="true">
+        <dc:Bounds x="120" y="230" width="900" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_CCB" bpmnElement="Lane_CCB" isHorizontal="true">
+        <dc:Bounds x="120" y="60" width="900" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_StartEvent_4_5" bpmnElement="StartEvent_4_5">
+        <dc:Bounds x="180" y="312" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="355" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_ChangeRequests" bpmnElement="DataObject_ChangeRequests">
+        <dc:Bounds x="180" y="395" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="163" y="450" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_SubmitChangeRequest" bpmnElement="Task_SubmitChangeRequest">
+        <dc:Bounds x="270" y="300" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_EvaluateChangeRequest" bpmnElement="Task_EvaluateChangeRequest">
+        <dc:Bounds x="390" y="115" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_CCBDecision" bpmnElement="Gateway_CCBDecision" isMarkerVisible="true">
+        <dc:Bounds x="570" y="120" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="550" y="80" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_UpdateChangeStatus" bpmnElement="Task_UpdateChangeStatus">
+        <dc:Bounds x="590" y="300" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_UpdatePlanAndDocs" bpmnElement="Task_UpdatePlanAndDocs">
+        <dc:Bounds x="765" y="300" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_StatusUpdates" bpmnElement="DataObject_StatusUpdates">
+        <dc:Bounds x="637" y="395" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="610" y="450" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_PlanUpdates" bpmnElement="DataObject_PlanUpdates">
+        <dc:Bounds x="775" y="395" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="748" y="450" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_DocUpdates" bpmnElement="DataObject_DocUpdates">
+        <dc:Bounds x="855" y="395" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="830" y="450" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndEvent_4_5" bpmnElement="EndEvent_4_5">
+        <dc:Bounds x="940" y="312" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="930" y="355" width="72" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Assoc_In_ChangeRequests" bpmnElement="Assoc_In_ChangeRequests">
+        <di:waypoint x="216" y="410" />
+        <di:waypoint x="310" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Out_StatusUpdates" bpmnElement="Assoc_Out_StatusUpdates">
+        <di:waypoint x="655" y="360" />
+        <di:waypoint x="655" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Out_PlanUpdates" bpmnElement="Assoc_Out_PlanUpdates">
+        <di:waypoint x="815" y="360" />
+        <di:waypoint x="795" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc_Out_DocUpdates" bpmnElement="Assoc_Out_DocUpdates">
+        <di:waypoint x="845" y="360" />
+        <di:waypoint x="870" y="395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4_5_1" bpmnElement="Flow_4_5_1">
+        <di:waypoint x="216" y="330" />
+        <di:waypoint x="270" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4_5_2" bpmnElement="Flow_4_5_2">
+        <di:waypoint x="335" y="300" />
+        <di:waypoint x="335" y="145" />
+        <di:waypoint x="390" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4_5_3" bpmnElement="Flow_4_5_3">
+        <di:waypoint x="520" y="145" />
+        <di:waypoint x="570" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4_5_4" bpmnElement="Flow_4_5_4">
+        <di:waypoint x="595" y="170" />
+        <di:waypoint x="595" y="250" />
+        <di:waypoint x="655" y="250" />
+        <di:waypoint x="655" y="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="606" y="186" width="74" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4_5_5" bpmnElement="Flow_4_5_5">
+        <di:waypoint x="720" y="330" />
+        <di:waypoint x="765" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4_5_6" bpmnElement="Flow_4_5_6">
+        <di:waypoint x="895" y="330" />
+        <di:waypoint x="940" y="330" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_4_1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_10_1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_4_2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_5_1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_5_2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_5_3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_6_1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_6_2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_6_3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_6_5" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_7_1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_7_2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_8_1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_9_1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_10_2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_12_1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_11_1" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_11_2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_11_3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_11_4" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_11_5" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_8_2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_4_3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_9_2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_9_3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_9_4" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_10_3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_10_4" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_12_2" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_5_4" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_5_5" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_4_4" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_6_6" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_7_3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_8_3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_10_5" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_11_6" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_12_3" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_12_4" />
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram>
+    <bpmndi:BPMNPlane bpmnElement="SP_4_6" />
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
