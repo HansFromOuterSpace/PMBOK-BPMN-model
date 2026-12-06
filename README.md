@@ -14,6 +14,7 @@ The PMBOK standard is an extensive compendium of project management knowledge. T
 
 ## Modeling Conventions
 
+* **Swimlanes:** Represent distinct project roles (e.g., Project Manager, Project Team, Change Control Board).
 * **Gateways:** Inclusive/exclusive logic gates illustrate optional PMBOK tools and techniques.
 * **Data Objects:** Input and output artifacts are explicitly linked to the activities that consume or produce them.
 * **Naming:** Diagrams follow the original PMBOK numbering and process names (e.g., `4.1 Develop Project Charter`).
