@@ -12,18 +12,6 @@ The PMBOK standard is an extensive compendium of project management knowledge. T
 * **Individual Process Diagrams:** Detailed BPMN workflows for each of the 42 processes, breaking down internal activities, role interactions (swimlanes), tool/technique selection gateways, and feedback loops.
 * **Artifact Mapping:** Directed associations linking inputs and outputs (data objects/documents) to their respective processes and activities.
 
-## Repository Structure
-
-```text
-├── diagrams/
-│   ├── 00 PMBOK.bpmn                     # High-level overview of all 42 processes
-│   ├── 04-integration/                   # Knowledge Area process models
-│   ├── 05-scope/
-│   └── ...
-├── exports/                              # PNG / SVG exports for quick viewing
-└── README.md
-```
-
 ## Modeling Conventions
 
 * **Gateways:** Inclusive/exclusive logic gates illustrate optional PMBOK tools and techniques.
