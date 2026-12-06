@@ -42,7 +42,76 @@
     <bpmn:subProcess id="SP_6_1" name="6.1. Define Activities" />
     <bpmn:subProcess id="SP_6_2" name="6.2. Sequence Activities" />
     <bpmn:subProcess id="SP_6_3" name="6.3. Estimate Activity Resources" />
-    <bpmn:subProcess id="SP_6_4" name="6.4. Estimate Activity Durations" />
+    <bpmn:subProcess id="SP_6_4" name="6.4. Estimate Activity Durations">
+      <!-- Start Event -->
+      <bpmn:startEvent id="StartEvent_6_4" name="Start Duration Estimation" />
+
+      <!-- Data Objects (Inputs) -->
+      <bpmn:dataObjectReference id="DataObject_ActivityList" name="ACTIVITY LIST" dataObjectRef="DO_ActivityList" />
+      <bpmn:dataObject id="DO_ActivityList" />
+
+      <bpmn:dataObjectReference id="DataObject_ResourceRequirements" name="RESOURCE REQUIREMENTS" dataObjectRef="DO_ResourceRequirements" />
+      <bpmn:dataObject id="DO_ResourceRequirements" />
+
+      <bpmn:dataObjectReference id="DataObject_RiskRegister" name="RISK REGISTER" dataObjectRef="DO_RiskRegister" />
+      <bpmn:dataObject id="DO_RiskRegister" />
+
+      <!-- Gateway: Select Techniques -->
+      <bpmn:inclusiveGateway id="Gateway_SelectTechniques" name="Select Estimating Technique(s)" />
+
+      <!-- Tool & Technique Activities -->
+      <bpmn:task id="Task_ExpertJudgment" name="Apply Expert Judgment" />
+      <bpmn:task id="Task_AnalogousEstimating" name="Perform Analogous Estimating" />
+      <bpmn:task id="Task_ParametricEstimating" name="Calculate Parametric Estimating" />
+      <bpmn:task id="Task_ThreePointEstimating" name="Perform Three-Point Estimating" />
+      <bpmn:task id="Task_BottomUpEstimating" name="Conduct Bottom-Up Estimating" />
+      <bpmn:task id="Task_ReserveAnalysis" name="Perform Reserve &amp; Alternatives Analysis" />
+
+      <!-- Gateway: Merge Results -->
+      <bpmn:inclusiveGateway id="Gateway_MergeTechniques" name="Merge Duration Estimates" />
+
+      <!-- Decision Gateway: Check & Feedback Loop -->
+      <bpmn:exclusiveGateway id="Gateway_CheckEstimates" name="Estimates Valid &amp; Sufficient?" />
+
+      <!-- Task: Finalize Outputs -->
+      <bpmn:task id="Task_FinalizeOutputs" name="Compile Duration Estimates &amp; Basis" />
+
+      <!-- Data Objects (Outputs) -->
+      <bpmn:dataObjectReference id="DataObject_DurationEstimates" name="ACTIVITY DURATION ESTIMATES" dataObjectRef="DO_DurationEstimates" />
+      <bpmn:dataObject id="DO_DurationEstimates" />
+
+      <bpmn:dataObjectReference id="DataObject_BasisOfEstimates" name="BASIS OF ESTIMATES" dataObjectRef="DO_BasisOfEstimates" />
+      <bpmn:dataObject id="DO_BasisOfEstimates" />
+
+      <!-- End Event -->
+      <bpmn:endEvent id="EndEvent_6_4" name="End Duration Estimation" />
+
+      <!-- Sequence Flows -->
+      <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_6_4" targetRef="Gateway_SelectTechniques" />
+
+      <bpmn:sequenceFlow id="Flow_Tech1" sourceRef="Gateway_SelectTechniques" targetRef="Task_ExpertJudgment" />
+      <bpmn:sequenceFlow id="Flow_Tech2" sourceRef="Gateway_SelectTechniques" targetRef="Task_AnalogousEstimating" />
+      <bpmn:sequenceFlow id="Flow_Tech3" sourceRef="Gateway_SelectTechniques" targetRef="Task_ParametricEstimating" />
+      <bpmn:sequenceFlow id="Flow_Tech4" sourceRef="Gateway_SelectTechniques" targetRef="Task_ThreePointEstimating" />
+      <bpmn:sequenceFlow id="Flow_Tech5" sourceRef="Gateway_SelectTechniques" targetRef="Task_BottomUpEstimating" />
+      <bpmn:sequenceFlow id="Flow_Tech6" sourceRef="Gateway_SelectTechniques" targetRef="Task_ReserveAnalysis" />
+
+      <bpmn:sequenceFlow id="Flow_Merge1" sourceRef="Task_ExpertJudgment" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge2" sourceRef="Task_AnalogousEstimating" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge3" sourceRef="Task_ParametricEstimating" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge4" sourceRef="Task_ThreePointEstimating" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge5" sourceRef="Task_BottomUpEstimating" targetRef="Gateway_MergeTechniques" />
+      <bpmn:sequenceFlow id="Flow_Merge6" sourceRef="Task_ReserveAnalysis" targetRef="Gateway_MergeTechniques" />
+
+      <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_MergeTechniques" targetRef="Gateway_CheckEstimates" />
+
+      <!-- Feedback Loop Flow -->
+      <bpmn:sequenceFlow id="Flow_Feedback" name="No (Re-evaluate)" sourceRef="Gateway_CheckEstimates" targetRef="Gateway_SelectTechniques" />
+
+      <!-- Success Flow -->
+      <bpmn:sequenceFlow id="Flow_Approved" name="Yes" sourceRef="Gateway_CheckEstimates" targetRef="Task_FinalizeOutputs" />
+      <bpmn:sequenceFlow id="Flow_End" sourceRef="Task_FinalizeOutputs" targetRef="EndEvent_6_4" />
+    </bpmn:subProcess>
     <bpmn:subProcess id="SP_6_5" name="6.5. Develop Schedule" />
     <bpmn:subProcess id="SP_7_1" name="7.1. Estimate Costs" />
     <bpmn:subProcess id="SP_7_2" name="7.2. Determine Budget" />
@@ -875,6 +944,124 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Edge_GWClose_End" bpmnElement="Flow_GWClose_End">
         <di:waypoint x="2050" y="690" /><di:waypoint x="2190" y="690" />
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <!-- ==================== SUB-PROCESS 6.4 DIAGRAM ==================== -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_SP_6_4">
+    <bpmndi:BPMNPlane id="BPMNPlane_SP_6_4" bpmnElement="SP_6_4">
+
+      <!-- Start & End Events -->
+      <bpmndi:BPMNShape id="Shape_StartEvent_6_4" bpmnElement="StartEvent_6_4">
+        <dc:Bounds x="150" y="282" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndEvent_6_4" bpmnElement="EndEvent_6_4">
+        <dc:Bounds x="920" y="282" width="36" height="36" />
+      </bpmndi:BPMNShape>
+
+      <!-- Gateways -->
+      <bpmndi:BPMNShape id="Shape_Gateway_SelectTechniques" bpmnElement="Gateway_SelectTechniques">
+        <dc:Bounds x="250" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_MergeTechniques" bpmnElement="Gateway_MergeTechniques">
+        <dc:Bounds x="550" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_CheckEstimates" bpmnElement="Gateway_CheckEstimates" isMarkerVisible="true">
+        <dc:Bounds x="660" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+
+      <!-- Tasks -->
+      <bpmndi:BPMNShape id="Shape_Task_ExpertJudgment" bpmnElement="Task_ExpertJudgment">
+        <dc:Bounds x="360" y="60" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_AnalogousEstimating" bpmnElement="Task_AnalogousEstimating">
+        <dc:Bounds x="360" y="140" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ParametricEstimating" bpmnElement="Task_ParametricEstimating">
+        <dc:Bounds x="360" y="220" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ThreePointEstimating" bpmnElement="Task_ThreePointEstimating">
+        <dc:Bounds x="360" y="300" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_BottomUpEstimating" bpmnElement="Task_BottomUpEstimating">
+        <dc:Bounds x="360" y="380" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_ReserveAnalysis" bpmnElement="Task_ReserveAnalysis">
+        <dc:Bounds x="360" y="460" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_FinalizeOutputs" bpmnElement="Task_FinalizeOutputs">
+        <dc:Bounds x="770" y="270" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <!-- Data Objects -->
+      <bpmndi:BPMNShape id="Shape_DataObject_ActivityList" bpmnElement="DataObject_ActivityList">
+        <dc:Bounds x="150" y="80" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_ResourceRequirements" bpmnElement="DataObject_ResourceRequirements">
+        <dc:Bounds x="150" y="160" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_RiskRegister" bpmnElement="DataObject_RiskRegister">
+        <dc:Bounds x="150" y="420" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_DurationEstimates" bpmnElement="DataObject_DurationEstimates">
+        <dc:Bounds x="780" y="150" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DataObject_BasisOfEstimates" bpmnElement="DataObject_BasisOfEstimates">
+        <dc:Bounds x="850" y="150" width="36" height="50" />
+      </bpmndi:BPMNShape>
+
+      <!-- Sequence Flow Edges -->
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="186" y="300" /><di:waypoint x="250" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech1" bpmnElement="Flow_Tech1">
+        <di:waypoint x="275" y="275" /><di:waypoint x="275" y="90" /><di:waypoint x="360" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech2" bpmnElement="Flow_Tech2">
+        <di:waypoint x="275" y="275" /><di:waypoint x="275" y="170" /><di:waypoint x="360" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech3" bpmnElement="Flow_Tech3">
+        <di:waypoint x="275" y="275" /><di:waypoint x="275" y="250" /><di:waypoint x="360" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech4" bpmnElement="Flow_Tech4">
+        <di:waypoint x="275" y="325" /><di:waypoint x="275" y="330" /><di:waypoint x="360" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech5" bpmnElement="Flow_Tech5">
+        <di:waypoint x="275" y="325" /><di:waypoint x="275" y="410" /><di:waypoint x="360" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Tech6" bpmnElement="Flow_Tech6">
+        <di:waypoint x="275" y="325" /><di:waypoint x="275" y="490" /><di:waypoint x="360" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge1" bpmnElement="Flow_Merge1">
+        <di:waypoint x="490" y="90" /><di:waypoint x="575" y="90" /><di:waypoint x="575" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge2" bpmnElement="Flow_Merge2">
+        <di:waypoint x="490" y="170" /><di:waypoint x="575" y="170" /><di:waypoint x="575" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge3" bpmnElement="Flow_Merge3">
+        <di:waypoint x="490" y="250" /><di:waypoint x="575" y="250" /><di:waypoint x="575" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge4" bpmnElement="Flow_Merge4">
+        <di:waypoint x="490" y="330" /><di:waypoint x="575" y="330" /><di:waypoint x="575" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge5" bpmnElement="Flow_Merge5">
+        <di:waypoint x="490" y="410" /><di:waypoint x="575" y="410" /><di:waypoint x="575" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Merge6" bpmnElement="Flow_Merge6">
+        <di:waypoint x="490" y="490" /><di:waypoint x="575" y="490" /><di:waypoint x="575" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="600" y="300" /><di:waypoint x="660" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Feedback" bpmnElement="Flow_Feedback">
+        <di:waypoint x="685" y="325" /><di:waypoint x="685" y="550" /><di:waypoint x="275" y="550" /><di:waypoint x="275" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_Approved" bpmnElement="Flow_Approved">
+        <di:waypoint x="710" y="300" /><di:waypoint x="770" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_End" bpmnElement="Flow_End">
+        <di:waypoint x="880" y="300" /><di:waypoint x="920" y="300" />
       </bpmndi:BPMNEdge>
 
     </bpmndi:BPMNPlane>
