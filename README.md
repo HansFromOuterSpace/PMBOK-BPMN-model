@@ -35,8 +35,6 @@ The PMBOK standard is an extensive compendium of project management knowledge. T
 1. **Quick Preview:** Browse the `/exports` folder to view static images (`.png` / `.svg`) directly on GitHub.
 2. **Edit Source Files:** Open the `.bpmn` files using any BPMN 2.0-compatible modeling tool, such as:
    * [Camunda Modeler](https://camunda.com)
-   * [bpmn.io](https://bpmn.io)
-   * [Bizagi Modeler](https://bizagi.com)
 
 ## References & Inspiration
 
